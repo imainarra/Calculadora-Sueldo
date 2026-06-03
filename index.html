@@ -1,0 +1,3602 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Sueldo Neto · México</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafaf8;
+  --bg-card: #ffffff;
+  --bg-input: #f5f4f0;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-faint: #8a8a85;
+  --line: #e8e6df;
+  --line-strong: #d4d1c7;
+  --accent: #2d6a4f;
+  --accent-soft: #d8e8df;
+  --accent-text: #1b4332;
+  --danger: #b3361f;
+  --gold: #b8893a;
+  --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-lift: 0 4px 14px rgba(0,0,0,0.08), 0 12px 36px rgba(0,0,0,0.06);
+  --radius: 6px;
+  --radius-lg: 10px;
+}
+
+[data-theme="dark"] {
+  --bg: #14140f;
+  --bg-card: #1d1d18;
+  --bg-input: #252521;
+  --ink: #f0eee5;
+  --ink-soft: #c4c2b8;
+  --ink-faint: #8a8780;
+  --line: #2e2d27;
+  --line-strong: #3d3c36;
+  --accent: #4ea584;
+  --accent-soft: #1f3a30;
+  --accent-text: #8fd1b3;
+  --danger: #d97757;
+  --gold: #d4a955;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+  --shadow-lift: 0 4px 12px rgba(0,0,0,0.4), 0 12px 32px rgba(0,0,0,0.3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ============ HEADER ============ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-title {
+  flex: 1;
+}
+
+.header h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+
+.header h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.header-sub {
+  color: var(--ink-faint);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.header-credit {
+  color: var(--ink-faint);
+  font-size: 11px;
+  margin-top: 6px;
+  letter-spacing: 0.4px;
+  font-style: italic;
+}
+
+.header-credit strong {
+  color: var(--accent);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.icon-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn:hover {
+  background: var(--bg-input);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ============ TABS (propuestas) ============ */
+.tabs-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 7px 14px 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.tab:hover {
+  background: var(--bg-input);
+  color: var(--ink);
+}
+
+.tab.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.tab .close-x {
+  opacity: 0.5;
+  font-size: 14px;
+  line-height: 1;
+  margin-left: 2px;
+  padding: 2px;
+}
+
+.tab.active .close-x:hover {
+  opacity: 1;
+}
+
+.tab.add-tab {
+  background: transparent;
+  color: var(--accent);
+  border: 1px dashed var(--line-strong);
+  font-weight: 600;
+}
+
+.tab.add-tab:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.tab.compare-tab {
+  margin-left: auto;
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.tab.compare-tab:hover {
+  background: var(--accent-text);
+  color: white;
+}
+
+/* ============ LAYOUT GRID ============ */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  min-width: 0;
+}
+
+.main-grid > *,
+.view,
+.col-full {
+  min-width: 0;
+}
+
+@media (max-width: 880px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ MOBILE ============ */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .app {
+    padding: 18px 12px 60px;
+    overflow-x: hidden;
+  }
+
+  /* Header colapsa a vertical */
+  .header {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+  }
+  .header h1 { font-size: 30px; }
+  .header-sub { font-size: 12px; }
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .icon-btn { font-size: 12px; padding: 7px 10px; }
+
+  /* Tabs scroll horizontal */
+  .tabs-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    /* hide scrollbar */
+    scrollbar-width: none;
+  }
+  .tabs-bar::-webkit-scrollbar { display: none; }
+  .tab { flex-shrink: 0; }
+  .tab.compare-tab { margin-left: 0; }
+
+  /* Cards: 1 columna, padding más chico */
+  .main-grid {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    padding: 18px 14px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .card-title {
+    font-size: 17px;
+    align-items: flex-start;
+  }
+
+  /* Grids internos de inputs: a 1 columna */
+  .card div[style*="grid-template-columns: 1fr 1fr"],
+  .card div[style*="grid-template-columns: 1fr 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  /* Fields: stack vertical, input full width */
+  .field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 10px 0;
+  }
+  .field-label {
+    font-size: 12px;
+    justify-content: center;
+    text-align: center;
+  }
+  .field-input,
+  .field-input.text,
+  .field-input.date,
+  .field-input.select {
+    width: 100% !important;
+    text-align: left;
+  }
+  .field-input { text-align: right; }
+  .field-input.short { width: 100% !important; }
+
+  /* Resultado neto */
+  .result-net { padding: 16px 18px; }
+  .result-net .result-value { font-size: 28px; }
+  .result-net .result-sub {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .calc-row {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .calc-row .label {
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .calc-row .value {
+    flex: 0 0 auto;
+    max-width: 48%;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+  .calc-row.highlight {
+    margin-left: -14px;
+    margin-right: -14px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .calc-row.highlight .value {
+    font-size: 14px;
+  }
+
+  /* Summary card */
+  .summary-card {
+    padding: 22px 18px;
+    overflow: hidden;
+  }
+  .summary-card .summary-value {
+    font-size: 32px;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+  }
+  .summary-card .summary-sub {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .summary-card .summary-sub > div { width: 100%; }
+
+  /* Tablas de prestaciones: scroll horizontal */
+  .prest-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  .prest-table thead th, .prest-table tbody td {
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+
+  /* Tabla comparación: scroll horizontal */
+  .compare-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 12px;
+  }
+  .compare-table th, .compare-table td {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  .compare-table thead th { font-size: 14px; }
+  .compare-table tbody tr.total-row td { font-size: 13px; }
+
+  .fiderh-grid,
+  .fiderh-summary,
+  .extra-row,
+  .finiquito-grid,
+  .salary-row {
+    grid-template-columns: 1fr;
+  }
+  .fiderh-summary,
+  .finiquito-summary {
+    gap: 8px;
+  }
+  .extra-row,
+  .salary-row {
+    align-items: stretch;
+  }
+  .extra-remove,
+  .salary-remove {
+    width: 100%;
+  }
+  .summary-adjustment {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .labor-baseline {
+    margin: -8px 0 16px;
+    padding: 16px 14px;
+  }
+  .labor-baseline-head,
+  .minimum-grid,
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+  .labor-baseline-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .labor-baseline-source {
+    text-align: left;
+    white-space: normal;
+  }
+  .minimum-box .v {
+    font-size: 16px;
+  }
+
+  /* Modal en mobile */
+  .modal { padding: 22px 18px; }
+  .modal h3 { font-size: 19px; }
+}
+
+@media (max-width: 380px) {
+  .header h1 { font-size: 26px; }
+  .icon-btn span { display: none; } /* solo iconos */
+  .icon-btn { padding: 8px; }
+}
+
+.col-full { grid-column: 1 / -1; }
+
+/* ============ CARDS ============ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.card-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 19px;
+  font-weight: 400;
+  margin-bottom: 4px;
+  letter-spacing: -0.2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  background: var(--bg-input);
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.card-sub {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-bottom: 18px;
+}
+
+/* ============ FORM ============ */
+.field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 400;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-label .hint {
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.field .value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field-input {
+  background: var(--bg-input);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink);
+  text-align: right;
+  width: 140px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-input.text {
+  font-family: 'Inter', sans-serif;
+  text-align: left;
+  width: 200px;
+}
+
+.field-input.date {
+  font-family: 'JetBrains Mono', monospace;
+  width: 160px;
+  text-align: center;
+}
+
+.field-input.short {
+  width: 90px;
+}
+
+.field-input.select {
+  font-family: 'Inter', sans-serif;
+  width: 90px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3e%3cpath fill='%23888' d='M5 7L1 3h8z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 24px;
+  text-align: left;
+}
+
+/* ============ DISPLAY VALUES ============ */
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.calc-row:last-child { border-bottom: none; }
+
+.calc-row .label {
+  color: var(--ink-soft);
+}
+
+.calc-row .label.bold {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.calc-row .label.indent {
+  padding-left: 16px;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.calc-row .value {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.calc-row .value.negative { color: var(--danger); }
+.calc-row .value.positive { color: var(--accent); }
+
+.calc-row.highlight {
+  background: var(--bg-input);
+  margin: 8px -24px;
+  padding: 12px 24px;
+  border-bottom: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.calc-row.highlight .label {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.calc-row.highlight .value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ============ KEY RESULT (sueldo neto) ============ */
+.result-net {
+  background: linear-gradient(135deg, var(--accent-soft), var(--bg-card));
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin: 14px 0 4px;
+}
+
+.result-net .result-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-text);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.result-net .result-value {
+  font-family: 'Instrument Serif', serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--accent-text);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.result-net .result-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ============ TABLE (prestaciones con desglose) ============ */
+.prest-table {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.prest-table thead th {
+  text-align: right;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ink-faint);
+  font-weight: 600;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prest-table thead th:first-child {
+  text-align: left;
+}
+
+.prest-table tbody td {
+  padding: 9px 4px;
+  font-size: 12px;
+  border-bottom: 1px dashed var(--line);
+  font-family: 'JetBrains Mono', monospace;
+  text-align: right;
+}
+
+.prest-table tbody td:first-child {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink);
+}
+
+.prest-table tbody td.net {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.prest-table tbody td.isr {
+  color: var(--danger);
+}
+
+.prest-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============ SUMMARY (compensación total) ============ */
+.summary-card {
+  background: linear-gradient(135deg, var(--ink), #2a2a28);
+  color: #fafaf7;
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  margin-top: 8px;
+}
+
+[data-theme="dark"] .summary-card {
+  background: linear-gradient(135deg, var(--accent-text), var(--accent));
+  color: white;
+}
+
+.summary-card .summary-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  font-weight: 600;
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+
+.summary-card .summary-value {
+  font-family: 'Instrument Serif', serif;
+  font-size: 46px;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.summary-card .summary-sub {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  flex-wrap: wrap;
+}
+
+.summary-card .summary-sub > div {
+  flex: 1;
+}
+
+.summary-card .summary-sub .k {
+  opacity: 0.6;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.summary-card .summary-sub .v {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ============ NOTES ============ */
+.notes {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  line-height: 1.6;
+  background: var(--bg-input);
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border-left: 2px solid var(--line-strong);
+}
+
+.notes ul {
+  padding-left: 14px;
+}
+
+.notes li {
+  margin-bottom: 4px;
+}
+
+/* ============ LABOR BASELINE ============ */
+.labor-baseline {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  margin: -16px 0 24px;
+  padding: 18px 20px;
+}
+
+.labor-baseline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.labor-baseline-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  line-height: 1.1;
+}
+
+.labor-baseline-sub {
+  color: var(--ink-faint);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.labor-baseline-source {
+  color: var(--ink-faint);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.minimum-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.minimum-box {
+  background: var(--bg-input);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.minimum-box .k {
+  color: var(--ink-faint);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.minimum-box .v {
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.minimum-box .s {
+  color: var(--ink-soft);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.benefit-pill {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.benefit-pill .k {
+  color: var(--ink-faint);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.benefit-pill .v {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .labor-baseline {
+    margin: -8px 0 16px;
+    padding: 16px 14px;
+  }
+  .labor-baseline-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .labor-baseline-source {
+    text-align: left;
+    white-space: normal;
+  }
+  .minimum-grid,
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+  .minimum-box .v {
+    font-size: 16px;
+  }
+  .benefit-pill .k,
+  .benefit-pill .v {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ============ FIDERH ============ */
+.fiderh-panel,
+.finiquito-panel {
+  border-color: var(--line-strong);
+}
+
+.fiderh-toggle,
+.finiquito-toggle {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  text-align: left;
+}
+
+.fiderh-toggle-icon,
+.finiquito-toggle-icon {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  line-height: 1.2;
+  transition: transform 0.15s ease;
+}
+
+.fiderh-panel.open .fiderh-toggle-icon,
+.finiquito-panel.open .finiquito-toggle-icon {
+  transform: rotate(45deg);
+}
+
+.fiderh-body,
+.finiquito-body {
+  display: none;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.fiderh-panel.open .fiderh-body,
+.finiquito-panel.open .finiquito-body {
+  display: block;
+}
+
+.fiderh-enabled,
+.finiquito-advanced {
+  display: none;
+}
+
+.fiderh-panel.is-enabled .fiderh-enabled {
+  display: block;
+}
+
+.finiquito-panel.is-advanced .finiquito-advanced {
+  display: block;
+}
+
+.fiderh-grid,
+.finiquito-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0 18px;
+}
+
+.fiderh-summary,
+.finiquito-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.fiderh-metric,
+.finiquito-metric {
+  background: var(--bg-input);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  min-width: 0;
+}
+
+.fiderh-metric .k,
+.finiquito-metric .k {
+  color: var(--ink-faint);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.fiderh-metric .v,
+.finiquito-metric .v {
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.extra-row,
+.salary-row {
+  display: grid;
+  grid-template-columns: 150px 150px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.extra-row .field-input,
+.salary-row .field-input {
+  width: 100%;
+}
+
+.extra-remove,
+.salary-remove {
+  width: 34px;
+  height: 34px;
+  justify-content: center;
+  padding: 0;
+}
+
+.summary-adjustment {
+  color: rgba(255,255,255,0.72);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.summary-adjustment strong {
+  color: #fff;
+}
+
+/* ============ COMPARE VIEW ============ */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.compare-table th, .compare-table td {
+  padding: 10px 14px;
+  text-align: right;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.compare-table th:first-child, .compare-table td:first-child {
+  text-align: left;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.compare-table thead th {
+  background: var(--bg-input);
+  font-family: 'Instrument Serif', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.compare-table tbody td {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+.compare-table tbody tr.section-row td {
+  background: var(--bg-input);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-faint);
+  text-align: left;
+}
+
+.compare-table tbody tr.total-row td {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+[data-theme="dark"] .compare-table tbody tr.total-row td {
+  background: var(--accent);
+  color: white;
+}
+
+.compare-table .best {
+  position: relative;
+}
+
+.compare-table .best::after {
+  content: '★';
+  color: var(--gold);
+  margin-left: 4px;
+}
+
+/* ============ TOAST ============ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transition: all 0.25s ease;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: var(--shadow-lift);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============ MODAL ============ */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 24px;
+}
+
+.modal-bg.show { display: flex; }
+
+.modal {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: var(--shadow-lift);
+}
+
+.modal h3 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.modal p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.modal-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-primary:hover { background: var(--accent-text); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover { background: var(--bg-input); }
+
+/* ============ FOOTER ============ */
+.footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footer a:hover { text-decoration: underline; }
+
+/* ============ HIDE/SHOW VIEWS ============ */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ============ PRINT / PDF ============ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #f5f4f0;
+    --ink: #1a1a1a;
+    --ink-soft: #555;
+    --ink-faint: #777;
+    --line: #d9d6cd;
+    --line-strong: #bdb8ad;
+    --accent: #2d6a4f;
+    --accent-soft: #d8e8df;
+    --accent-text: #1b4332;
+    --danger: #9f2d1b;
+    --gold: #9c722f;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  body {
+    font-size: 11px;
+  }
+
+  .app {
+    max-width: none;
+    padding: 0;
+  }
+
+  .header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .header-actions,
+  .tabs-bar,
+  .footer,
+  .toast,
+  .modal-bg,
+  .icon-btn,
+  .extra-remove,
+  .salary-remove {
+    display: none !important;
+  }
+
+  .view:not(.active) {
+    display: none !important;
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .card,
+  .summary-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card {
+    padding: 14px 16px;
+  }
+
+  .card-title {
+    font-size: 16px;
+  }
+
+  .summary-card {
+    color: #ffffff !important;
+    padding: 18px 20px;
+  }
+
+  .summary-card .summary-value {
+    font-size: 34px;
+  }
+
+  .prest-table,
+  .compare-table {
+    display: table !important;
+    width: 100% !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    white-space: normal !important;
+  }
+
+  .prest-table th,
+  .prest-table td,
+  .compare-table th,
+  .compare-table td {
+    font-size: 9px !important;
+    padding: 5px 4px !important;
+  }
+
+  input,
+  select {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.print-compare .header {
+    display: none !important;
+  }
+
+  body.print-compare .labor-baseline {
+    display: none !important;
+  }
+
+  body.print-compare #view-compare.card {
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  body.print-compare .compare-table {
+    page-break-before: auto !important;
+    break-before: auto !important;
+  }
+
+  body.print-compare .compare-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-title">
+    <h1>Calculadora de <em>Sueldo Neto</em></h1>
+    <div class="header-sub" id="header-sub">México · Tarifa ISR Mensual 2026 · Cálculos basados en Art. 96 LISR</div>
+    <div class="header-credit">Creado por <strong>IIB</strong></div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="btn-theme" title="Tema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-share" title="Compartir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <span data-i18n="share">Compartir</span>
+    </button>
+    <button class="icon-btn" id="btn-pdf" title="Guardar como PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>PDF</span>
+    </button>
+  </div>
+</header>
+
+<!-- REFERENCIA LABORAL BÁSICA -->
+<section class="labor-baseline" aria-label="Referencia laboral básica">
+  <div class="labor-baseline-head">
+    <div>
+      <div class="labor-baseline-title">Antes de comparar: mínimos de ley</div>
+      <div class="labor-baseline-sub">Referencia 2026 para tener una base rápida de lo que una oferta formal debería respetar.</div>
+    </div>
+    <div class="labor-baseline-source">CONASAMI · LFT · 2026</div>
+  </div>
+
+  <div class="minimum-grid">
+    <div class="minimum-box">
+      <div class="k">Salario mínimo general</div>
+      <div class="v">$315.04 / día</div>
+      <div class="s">Aprox. $9,582.47 mensuales usando 365/12 días.</div>
+    </div>
+    <div class="minimum-box">
+      <div class="k">Zona Libre Frontera Norte</div>
+      <div class="v">$440.87 / día</div>
+      <div class="s">Aprox. $13,409.80 mensuales usando 365/12 días.</div>
+    </div>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-pill">
+      <div class="k">Aguinaldo</div>
+      <div class="v">Mínimo 15 días por año</div>
+    </div>
+    <div class="benefit-pill">
+      <div class="k">Vacaciones</div>
+      <div class="v">12 días el primer año</div>
+    </div>
+    <div class="benefit-pill">
+      <div class="k">Prima vacacional</div>
+      <div class="v">Mínimo 25%</div>
+    </div>
+    <div class="benefit-pill">
+      <div class="k">PTU</div>
+      <div class="v">Si la empresa genera utilidad</div>
+    </div>
+    <div class="benefit-pill">
+      <div class="k">Seguridad social</div>
+      <div class="v">IMSS y aportaciones de ley</div>
+    </div>
+  </div>
+</section>
+
+<!-- TABS BAR -->
+<div class="tabs-bar" id="tabs-bar"></div>
+
+<!-- VIEW: PROPUESTA -->
+<div class="view active" id="view-prop">
+
+  <div id="capture-area">
+
+    <!-- IDENTIFICACIÓN + INPUT PRINCIPAL + PERIODO -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-title">
+        <span class="card-title-num">01</span>
+        <span data-i18n="title-prop">Identificación y periodo</span>
+      </div>
+      <div class="card-sub" data-i18n="sub-prop">Define la oferta, las fechas y el sueldo bruto.</div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px;">
+        <div class="field">
+          <label class="field-label" data-i18n="empresa">Empresa / Puesto</label>
+          <input type="text" class="field-input text" id="i_empresa" value="Empresa XYZ — Puesto">
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="ubicacion">Ubicación</label>
+          <input type="text" class="field-input text" id="i_ubicacion" value="CDMX">
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="modalidad">Modalidad</label>
+          <select class="field-input select" id="i_modalidad" style="width: 200px;">
+            <option>Presencial</option>
+            <option selected>Híbrido</option>
+            <option>Remoto</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="bruto">Sueldo bruto mensual</label>
+          <input type="number" class="field-input" id="i_bruto" value="58000" step="100">
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="fec_ini">Fecha de inicio</label>
+          <input type="date" class="field-input date" id="i_fec_ini" value="2026-01-01">
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="fec_fin">Fecha de fin</label>
+          <input type="date" class="field-input date" id="i_fec_fin" value="2026-12-31">
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); flex-wrap: wrap;">
+        <div style="font-size: 12px; color: var(--ink-faint);">
+          <span data-i18n="dias">Días en el periodo</span>:
+          <strong style="color: var(--ink); font-family: 'JetBrains Mono', monospace;" id="o_dias">365</strong>
+        </div>
+        <div style="font-size: 12px; color: var(--ink-faint);">
+          <span data-i18n="meses">Meses</span>:
+          <strong style="color: var(--ink); font-family: 'JetBrains Mono', monospace;" id="o_meses">12.00</strong>
+        </div>
+        <div style="font-size: 12px; color: var(--ink-faint);">
+          <span data-i18n="factor">Factor anual</span>:
+          <strong style="color: var(--ink); font-family: 'JetBrains Mono', monospace;" id="o_factor">100.0%</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+
+      <!-- RETENCIONES MENSUALES -->
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-num">02</span>
+          <span data-i18n="title-ret">Retenciones mensuales</span>
+        </div>
+        <div class="card-sub" data-i18n="sub-ret">Desglose del cálculo del ISR e IMSS sobre tu sueldo.</div>
+
+        <div class="calc-row"><span class="label bold" data-i18n="bruto-mes">Sueldo bruto</span><span class="value" id="o_bruto">$58,000.00</span></div>
+        <div class="calc-row"><span class="label" data-i18n="lim_inf">Límite inferior</span><span class="value" id="o_liminf">$55,736.69</span></div>
+        <div class="calc-row"><span class="label" data-i18n="excedente">Excedente del límite inferior</span><span class="value" id="o_exc">$2,263.31</span></div>
+        <div class="calc-row"><span class="label" data-i18n="pct_exc">% sobre excedente</span><span class="value" id="o_pct">30.00%</span></div>
+        <div class="calc-row"><span class="label" data-i18n="imp_marg">Impuesto marginal</span><span class="value" id="o_marg">$678.99</span></div>
+        <div class="calc-row"><span class="label" data-i18n="cuota_fija">Cuota fija</span><span class="value" id="o_cuota">$10,457.09</span></div>
+        <div class="calc-row"><span class="label bold" data-i18n="isr">ISR</span><span class="value negative" id="o_isr">−$11,136.08</span></div>
+        <div class="calc-row"><span class="label bold" data-i18n="imss">IMSS (cuotas obrero)</span><span class="value negative" id="o_imss">−$1,648.36</span></div>
+        <div class="calc-row"><span class="label" data-i18n="subsidio">Subsidio al empleo</span><span class="value" id="o_subsidio">$0.00</span></div>
+
+        <div class="result-net">
+          <div class="result-label" data-i18n="result-net-label">Sueldo neto mensual</div>
+          <div class="result-value" id="o_neto">$37,675.56</div>
+          <div class="result-sub">
+            <span><span data-i18n="quincenal">Quincenal</span>: <strong id="o_quincenal">$18,837.78</strong></span>
+            <span><span data-i18n="antes_fa">Antes de fondo</span>: <strong id="o_neto_sin_fa">$45,215.56</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FONDO DE AHORRO -->
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-num">03</span>
+          <span data-i18n="title-fa">Fondo de ahorro</span>
+        </div>
+        <div class="card-sub" data-i18n="sub-fa">Tu aportación se descuenta del neto; la del patrón es beneficio adicional exento.</div>
+
+        <div class="field">
+          <label class="field-label" data-i18n="aplica_fa">¿Aplica?</label>
+          <select class="field-input select" id="i_fa_aplica">
+            <option>SI</option><option>NO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="pct_emp">Aportación trabajador</label>
+          <input type="number" class="field-input short" id="i_fa_emp" value="13" step="0.5" min="0" max="13"> <span style="color: var(--ink-faint); font-size: 12px;">%</span>
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="pct_pat">Aportación patrón</label>
+          <input type="number" class="field-input short" id="i_fa_pat" value="13" step="0.5" min="0" max="13"> <span style="color: var(--ink-faint); font-size: 12px;">%</span>
+        </div>
+        <div class="calc-row"><span class="label" data-i18n="aport_emp">Aportación mensual (trabajador)</span><span class="value negative" id="o_fa_emp">−$7,540.00</span></div>
+        <div class="calc-row"><span class="label" data-i18n="aport_pat">Aportación mensual (patrón)</span><span class="value positive" id="o_fa_pat">$7,540.00</span></div>
+        <div class="calc-row highlight"><span class="label" data-i18n="fa_total">Fondo de ahorro del periodo (ambas partes)</span><span class="value positive" id="o_fa_total">$180,960.00</span></div>
+      </div>
+
+      <!-- PRESTACIONES DE LEY -->
+      <div class="card col-full">
+        <div class="card-title">
+          <span class="card-title-num">04</span>
+          <span data-i18n="title-prest">Prestaciones de ley (proporcionales al periodo)</span>
+        </div>
+        <div class="card-sub" data-i18n="sub-prest">Aguinaldo, prima vacacional y PTU con cálculo neto (ISR acumulado al mes).</div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 18px;">
+          <div class="field">
+            <label class="field-label" data-i18n="dias_agui">Días aguinaldo</label>
+            <input type="number" class="field-input short" id="i_dias_agui" value="30" min="15">
+          </div>
+          <div class="field">
+            <label class="field-label" data-i18n="dias_vac">Días vacaciones</label>
+            <input type="number" class="field-input short" id="i_dias_vac" value="12" min="12">
+          </div>
+          <div class="field">
+            <label class="field-label" data-i18n="pct_prima">% prima vacacional</label>
+            <input type="number" class="field-input short" id="i_pct_prima" value="25" step="5" min="25">
+          </div>
+          <div class="field">
+            <label class="field-label" data-i18n="aplica_ptu">¿Aplica PTU?</label>
+            <select class="field-input select" id="i_ptu_aplica">
+              <option>SI</option><option>NO</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label class="field-label" data-i18n="ptu_anual">PTU anual estimado <span class="hint" data-i18n="ptu_hint">(referencia año completo)</span></label>
+            <input type="number" class="field-input" id="i_ptu_input" value="30000" step="1000">
+          </div>
+        </div>
+
+        <table class="prest-table" style="margin-top: 14px;">
+          <thead>
+            <tr>
+              <th></th>
+              <th data-i18n="th_bruto">Bruto</th>
+              <th data-i18n="th_exento">Exento</th>
+              <th data-i18n="th_gravable">Gravable</th>
+              <th data-i18n="th_isr">ISR adic.</th>
+              <th data-i18n="th_neto">Neto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="aguinaldo">Aguinaldo</td>
+              <td id="o_agui_b">$58,000.00</td>
+              <td id="o_agui_e">$3,394.20</td>
+              <td id="o_agui_g">$54,605.80</td>
+              <td class="isr" id="o_agui_i">−$16,505.64</td>
+              <td class="net" id="o_agui_n">$41,494.36</td>
+            </tr>
+            <tr>
+              <td data-i18n="prima">Prima vacacional</td>
+              <td id="o_prima_b">$5,800.00</td>
+              <td id="o_prima_e">$1,697.10</td>
+              <td id="o_prima_g">$4,102.90</td>
+              <td class="isr" id="o_prima_i">−$1,230.87</td>
+              <td class="net" id="o_prima_n">$4,569.13</td>
+            </tr>
+            <tr>
+              <td data-i18n="ptu">PTU</td>
+              <td id="o_ptu_b">$30,000.00</td>
+              <td id="o_ptu_e">$1,697.10</td>
+              <td id="o_ptu_g">$28,302.90</td>
+              <td class="isr" id="o_ptu_i">−$8,490.87</td>
+              <td class="net" id="o_ptu_n">$21,509.13</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BENEFICIOS ADICIONALES -->
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-num">05</span>
+          <span data-i18n="title-benef">Beneficios adicionales</span>
+        </div>
+        <div class="card-sub" data-i18n="sub-benef">Mensuales en pesos. Vales, seguros y otros beneficios.</div>
+
+        <div class="field"><label class="field-label" data-i18n="b_vales">Vales de despensa</label><input type="number" class="field-input" id="b_vales" value="3000"></div>
+        <div class="field"><label class="field-label" data-i18n="b_comida">Vales / apoyo de comida</label><input type="number" class="field-input" id="b_comida" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="b_sgmm">SGMM (prima anual ÷ 12)</label><input type="number" class="field-input" id="b_sgmm" value="1500"></div>
+        <div class="field"><label class="field-label" data-i18n="b_vida">Seguro de vida (anual ÷ 12)</label><input type="number" class="field-input" id="b_vida" value="200"></div>
+        <div class="field"><label class="field-label" data-i18n="b_auto">Seguro de auto (anual ÷ 12)</label><input type="number" class="field-input" id="b_auto" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="b_transp">Transporte / gasolina / auto</label><input type="number" class="field-input" id="b_transp" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="b_cel">Apoyo de celular</label><input type="number" class="field-input" id="b_cel" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="b_pens">Pensiones / retiro privado</label><input type="number" class="field-input" id="b_pens" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="b_caja">Caja de ahorro</label><input type="number" class="field-input" id="b_caja" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="b_cap">Capacitación / educación</label><input type="number" class="field-input" id="b_cap" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="b_otros">Otros beneficios</label><input type="number" class="field-input" id="b_otros" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="b_dias_extra">Días extra de vacaciones <span class="hint" data-i18n="b_dias_hint">(días/año)</span></label><input type="number" class="field-input short" id="b_dias_extra" value="0"></div>
+      </div>
+
+      <!-- BONOS ANUALES -->
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-num">06</span>
+          <span data-i18n="title-bonos">Bonos anuales</span>
+        </div>
+        <div class="card-sub" data-i18n="sub-bonos">100% gravables. Se prorratean por periodo (excepto firma).</div>
+
+        <div class="field"><label class="field-label" data-i18n="bon_firma">Bono de firma <span class="hint" data-i18n="firma_hint">(una sola vez)</span></label><input type="number" class="field-input" id="bn_firma" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="bon_anual">Bono anual / desempeño</label><input type="number" class="field-input" id="bn_anual" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="bon_stock">Stock options / RSUs</label><input type="number" class="field-input" id="bn_stock" value="0"></div>
+        <div class="field"><label class="field-label" data-i18n="bon_otros">Otros bonos anuales</label><input type="number" class="field-input" id="bn_otros" value="0"></div>
+
+        <table class="prest-table" style="margin-top: 14px;">
+          <thead>
+            <tr>
+              <th></th>
+              <th data-i18n="th_bruto">Bruto</th>
+              <th data-i18n="th_isr">ISR</th>
+              <th data-i18n="th_neto">Neto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="bon_firma">Bono de firma</td><td id="o_bnf_b">$0.00</td><td class="isr" id="o_bnf_i">$0.00</td><td class="net" id="o_bnf_n">$0.00</td></tr>
+            <tr><td data-i18n="bon_anual">Bono anual</td><td id="o_bna_b">$0.00</td><td class="isr" id="o_bna_i">$0.00</td><td class="net" id="o_bna_n">$0.00</td></tr>
+            <tr><td data-i18n="bon_stock">Stock options</td><td id="o_bns_b">$0.00</td><td class="isr" id="o_bns_i">$0.00</td><td class="net" id="o_bns_n">$0.00</td></tr>
+            <tr><td data-i18n="bon_otros">Otros bonos</td><td id="o_bno_b">$0.00</td><td class="isr" id="o_bno_i">$0.00</td><td class="net" id="o_bno_n">$0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CRÉDITO FIDERH -->
+      <div class="card col-full fiderh-panel" id="fiderh-panel">
+        <button class="fiderh-toggle" id="fiderh-toggle" type="button" aria-expanded="false">
+          <span>
+            <span class="card-title" style="margin-bottom: 4px;">
+              <span class="card-title-num">07</span>
+              <span>Crédito FIDERH</span>
+            </span>
+            <span class="card-sub" style="display: block; margin-bottom: 0;">Calcula el impacto del crédito educativo en tu flujo mensual, quincenal y compensación del periodo.</span>
+          </span>
+          <span class="fiderh-toggle-icon">+</span>
+        </button>
+
+        <div class="fiderh-body">
+          <div class="field">
+            <label class="field-label">¿Tienes crédito FIDERH?</label>
+            <select class="field-input select" id="fiderh_aplica">
+              <option>NO</option><option>SI</option>
+            </select>
+          </div>
+
+          <div class="fiderh-enabled">
+            <div class="fiderh-grid">
+              <div class="field">
+                <label class="field-label">Monto total del crédito</label>
+                <input type="number" class="field-input" id="fiderh_monto" value="0" step="10000" min="0">
+              </div>
+              <div class="field">
+                <label class="field-label">CPP anual</label>
+                <input type="number" class="field-input short" id="fiderh_cpp" value="5.36" step="0.01" min="0">
+              </div>
+              <div class="field">
+                <label class="field-label">Tasa FIDERH (75% CPP)</label>
+                <span class="value" id="o_fiderh_tasa">4.02%</span>
+              </div>
+              <div class="field">
+                <label class="field-label">Fecha primer pago</label>
+                <input type="date" class="field-input date" id="fiderh_primer_pago" value="2027-01-15">
+              </div>
+              <div class="field">
+                <label class="field-label">Número de pagos</label>
+                <input type="number" class="field-input short" id="fiderh_pagos" value="40" step="1" min="1">
+              </div>
+              <div class="field">
+                <label class="field-label">Interés de gracia</label>
+                <select class="field-input select" id="fiderh_gracia">
+                  <option>SI</option><option>NO</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">Gracia diferida (meses 1-9)</label>
+                <span class="value" id="o_fiderh_gracia_dif">$0.00</span>
+              </div>
+              <div class="field">
+                <label class="field-label">Cargo inicial (meses 10-12)</label>
+                <span class="value" id="o_fiderh_gracia_ini">$0.00</span>
+              </div>
+              <div class="field">
+                <label class="field-label">Gracia diferida por pago</label>
+                <span class="value" id="o_fiderh_gracia_pago">$0.00</span>
+              </div>
+            </div>
+
+            <div class="fiderh-summary">
+              <div class="fiderh-metric">
+                <div class="k">Pago trimestral estimado</div>
+                <div class="v" id="o_fiderh_pago_trim">$0.00</div>
+              </div>
+              <div class="fiderh-metric">
+                <div class="k">Equivalente mensual</div>
+                <div class="v" id="o_fiderh_mensual">$0.00</div>
+              </div>
+              <div class="fiderh-metric">
+                <div class="k">Quincena después de FIDERH</div>
+                <div class="v" id="o_fiderh_quincena">$0.00</div>
+              </div>
+              <div class="fiderh-metric">
+                <div class="k">Total FIDERH del periodo</div>
+                <div class="v" id="o_fiderh_periodo">$0.00</div>
+              </div>
+            </div>
+
+            <div class="notes" style="margin-bottom: 16px;">
+              El pago real es trimestral. La referencia mensual y quincenal divide el pago trimestral entre 3 y 6. Los intereses de gracia de meses 1-9 se difieren entre pagos; los meses 10-12 se cargan en el primer pago.
+            </div>
+
+            <div class="card-title" style="font-size: 17px; margin-top: 8px;">Aportaciones extra a capital</div>
+            <div class="card-sub">Agrega pagos extraordinarios por fecha, por ejemplo bono, aguinaldo o PTU.</div>
+            <input type="hidden" id="fiderh_extras_json" value="[]">
+            <div id="fiderh-extras"></div>
+            <button class="icon-btn" id="btn-add-fiderh-extra" type="button">+ Agregar aportación</button>
+
+            <table class="prest-table" style="margin-top: 18px;">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Fecha</th>
+                  <th>Saldo inicial</th>
+                  <th>Interés</th>
+                  <th>Pago base</th>
+                  <th>Gracia dif.</th>
+                  <th>Gracia 10-12</th>
+                  <th>Extra</th>
+                  <th>Capital</th>
+                  <th>Pago total</th>
+                  <th>Saldo final</th>
+                </tr>
+              </thead>
+              <tbody id="fiderh-table-body">
+                <tr><td colspan="11">Activa FIDERH para generar la tabla.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRÉDITO IPADE -->
+      <div class="card col-full fiderh-panel" id="ipade-panel">
+        <button class="fiderh-toggle" id="ipade-toggle" type="button" aria-expanded="false">
+          <span>
+            <span class="card-title" style="margin-bottom: 4px;">
+              <span class="card-title-num">08</span>
+              <span>Crédito IPADE</span>
+            </span>
+            <span class="card-sub" style="display: block; margin-bottom: 0;">Calcula el pago mensual con tasa TIIE + 4% y plazo de 40 meses.</span>
+          </span>
+          <span class="fiderh-toggle-icon">+</span>
+        </button>
+
+        <div class="fiderh-body">
+          <div class="field">
+            <label class="field-label">¿Tienes crédito IPADE?</label>
+            <select class="field-input select" id="ipade_aplica">
+              <option>NO</option><option>SI</option>
+            </select>
+          </div>
+
+          <div class="fiderh-enabled">
+            <div class="fiderh-grid">
+              <div class="field">
+                <label class="field-label">Monto del crédito</label>
+                <input type="number" class="field-input" id="ipade_monto" value="0" step="10000" min="0">
+              </div>
+              <div class="field">
+                <label class="field-label">TIIE anual</label>
+                <input type="number" class="field-input short" id="ipade_tiie" value="11.00" step="0.01" min="0">
+              </div>
+              <div class="field">
+                <label class="field-label">Tasa IPADE (TIIE + 4%)</label>
+                <span class="value" id="o_ipade_tasa">15.00%</span>
+              </div>
+              <div class="field">
+                <label class="field-label">Fecha primer pago</label>
+                <input type="date" class="field-input date" id="ipade_primer_pago" value="2026-10-01">
+              </div>
+              <div class="field">
+                <label class="field-label">Plazo</label>
+                <input type="number" class="field-input short" id="ipade_pagos" value="40" step="1" min="1">
+              </div>
+              <div class="field">
+                <label class="field-label">Frecuencia</label>
+                <span class="value">Mensual</span>
+              </div>
+            </div>
+
+            <div class="fiderh-summary">
+              <div class="fiderh-metric">
+                <div class="k">Pago mensual estimado</div>
+                <div class="v" id="o_ipade_pago_mensual">$0.00</div>
+              </div>
+              <div class="fiderh-metric">
+                <div class="k">Equivalente quincenal</div>
+                <div class="v" id="o_ipade_quincenal">$0.00</div>
+              </div>
+              <div class="fiderh-metric">
+                <div class="k">Sueldo mensual después de IPADE</div>
+                <div class="v" id="o_ipade_neto_mensual">$0.00</div>
+              </div>
+              <div class="fiderh-metric">
+                <div class="k">Total IPADE del periodo</div>
+                <div class="v" id="o_ipade_periodo">$0.00</div>
+              </div>
+            </div>
+
+            <div class="notes" style="margin-bottom: 16px;">
+              La tasa se calcula como TIIE anual + 4 puntos porcentuales. El pago mensual es estimado y puede variar si la TIIE cambia durante el plazo.
+            </div>
+
+            <table class="prest-table" style="margin-top: 18px;">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Fecha</th>
+                  <th>Saldo inicial</th>
+                  <th>Interés</th>
+                  <th>Capital</th>
+                  <th>Pago mensual</th>
+                  <th>Saldo final</th>
+                </tr>
+              </thead>
+              <tbody id="ipade-table-body">
+                <tr><td colspan="7">Activa IPADE para generar la tabla.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPENSACIÓN TOTAL -->
+      <div class="col-full">
+        <div class="summary-card">
+          <div class="summary-label" id="o_comp_label" data-i18n="comp_total">Compensación total neta del periodo</div>
+          <div class="summary-value" id="o_comp_total">$757,038.55</div>
+          <div class="summary-adjustment" id="summary-adjustment" style="display: none;">
+            <span>Antes de créditos: <strong id="o_comp_antes_creditos">$0.00</strong></span>
+            <span>Pagos FIDERH: <strong id="o_comp_fiderh_desc">$0.00</strong></span>
+            <span>Pagos IPADE: <strong id="o_comp_ipade_desc">$0.00</strong></span>
+          </div>
+
+          <div class="summary-sub">
+            <div>
+              <div class="k" data-i18n="mensual_eq">Mensual equivalente</div>
+              <div class="v" id="o_mensual_eq">$63,086.55</div>
+            </div>
+            <div>
+              <div class="k" data-i18n="anualizada">Anualizada</div>
+              <div class="v" id="o_anualizada">$757,038.55</div>
+            </div>
+            <div>
+              <div class="k" data-i18n="bruto_periodo">Bruto del periodo</div>
+              <div class="v" id="o_bruto_periodo">$696,000.00</div>
+            </div>
+            <div>
+              <div class="k" data-i18n="ratio_neto">Ratio neto/bruto</div>
+              <div class="v" id="o_ratio">78.0%</div>
+            </div>
+            <div>
+              <div class="k" data-i18n="mult_prest">Multiplicador</div>
+              <div class="v" id="o_mult">1.09x</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINIQUITO -->
+      <div class="card col-full finiquito-panel" id="finiquito-panel">
+        <button class="finiquito-toggle" id="finiquito-toggle" type="button" aria-expanded="false">
+          <span>
+            <span class="card-title" style="margin-bottom: 4px;">
+              <span class="card-title-num">09</span>
+              <span>Calculadora de finiquito</span>
+            </span>
+            <span class="card-sub" style="display: block; margin-bottom: 0;">Estima sueldo pendiente, aguinaldo, vacaciones y prima vacacional proporcionales al cierre de la relación laboral.</span>
+          </span>
+          <span class="finiquito-toggle-icon">+</span>
+        </button>
+
+        <div class="finiquito-body">
+          <div class="finiquito-grid">
+            <div class="field">
+              <label class="field-label">Fecha de ingreso</label>
+              <input type="date" class="field-input date" id="fin_ingreso" value="2026-01-01">
+            </div>
+            <div class="field">
+              <label class="field-label">Fecha de baja</label>
+              <input type="date" class="field-input date" id="fin_baja" value="2026-12-31">
+            </div>
+            <div class="field">
+              <label class="field-label">Último día pagado</label>
+              <input type="date" class="field-input date" id="fin_ultimo_pagado" value="2026-12-15">
+            </div>
+            <div class="field">
+              <label class="field-label">Sueldo mensual actual</label>
+              <input type="number" class="field-input" id="fin_sueldo_actual" value="58000" step="1000" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label">Días aguinaldo/año</label>
+              <input type="number" class="field-input short" id="fin_dias_agui" value="30" step="1" min="15">
+            </div>
+            <div class="field">
+              <label class="field-label">% prima vacacional</label>
+              <input type="number" class="field-input short" id="fin_pct_prima" value="25" step="1" min="25">
+            </div>
+            <div class="field">
+              <label class="field-label">Vacaciones tomadas este año laboral</label>
+              <input type="number" class="field-input short" id="fin_vac_tomadas" value="0" step="1" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label">Vacaciones pendientes anteriores</label>
+              <input type="number" class="field-input short" id="fin_vac_pend_ant" value="0" step="0.5" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label">Aguinaldo ya pagado</label>
+              <select class="field-input select" id="fin_agui_pagado">
+                <option>NO</option><option>SI</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">PTU pendiente estimada</label>
+              <input type="number" class="field-input" id="fin_ptu" value="0" step="1000" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label">Bonos pendientes</label>
+              <input type="number" class="field-input" id="fin_bonos" value="0" step="1000" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label">Historial de sueldo</label>
+              <select class="field-input select" id="fin_historial_modo">
+                <option>SIMPLE</option><option>AVANZADO</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">Comisiones / variable pendiente</label>
+              <input type="number" class="field-input" id="fin_comisiones" value="0" step="1000" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label">Otros pagos pendientes</label>
+              <input type="number" class="field-input" id="fin_otros" value="0" step="1000" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label">ISR estimado</label>
+              <select class="field-input select" id="fin_isr_aplica">
+                <option>SI</option><option>NO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="finiquito-advanced">
+            <div class="card-title" style="font-size: 17px; margin-top: 12px;">Historial de sueldo</div>
+            <div class="card-sub">Úsalo si hubo aumentos por inflación, promoción o ajustes durante el periodo pendiente.</div>
+            <input type="hidden" id="fin_salary_json" value="[]">
+            <div id="fin-salary-rows"></div>
+            <button class="icon-btn" id="btn-add-salary-row" type="button">+ Agregar sueldo</button>
+          </div>
+
+          <div class="finiquito-summary">
+            <div class="finiquito-metric">
+              <div class="k">Antigüedad</div>
+              <div class="v" id="o_fin_antiguedad">0 años</div>
+            </div>
+            <div class="finiquito-metric">
+              <div class="k">Vacaciones generadas</div>
+              <div class="v" id="o_fin_vac_generadas">0.00 días</div>
+            </div>
+            <div class="finiquito-metric">
+              <div class="k">Total bruto estimado</div>
+              <div class="v" id="o_fin_bruto">$0.00</div>
+            </div>
+            <div class="finiquito-metric">
+              <div class="k">Neto estimado</div>
+              <div class="v" id="o_fin_neto">$0.00</div>
+            </div>
+          </div>
+
+          <table class="prest-table" style="margin-top: 14px;">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th>Base</th>
+                <th>Bruto</th>
+                <th>ISR est.</th>
+                <th>Neto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Sueldo pendiente</td><td id="o_fin_sueldo_base">0 días</td><td id="o_fin_sueldo_b">$0.00</td><td id="o_fin_sueldo_i">$0.00</td><td class="net" id="o_fin_sueldo_n">$0.00</td></tr>
+              <tr><td>Aguinaldo proporcional</td><td id="o_fin_agui_base">0 días</td><td id="o_fin_agui_b">$0.00</td><td class="isr" id="o_fin_agui_i">$0.00</td><td class="net" id="o_fin_agui_n">$0.00</td></tr>
+              <tr><td>Vacaciones pendientes</td><td id="o_fin_vac_base">0 días</td><td id="o_fin_vac_b">$0.00</td><td id="o_fin_vac_i">$0.00</td><td class="net" id="o_fin_vac_n">$0.00</td></tr>
+              <tr><td>Prima vacacional</td><td id="o_fin_prima_base">25%</td><td id="o_fin_prima_b">$0.00</td><td class="isr" id="o_fin_prima_i">$0.00</td><td class="net" id="o_fin_prima_n">$0.00</td></tr>
+              <tr><td>PTU pendiente</td><td>Estimada</td><td id="o_fin_ptu_b">$0.00</td><td class="isr" id="o_fin_ptu_i">$0.00</td><td class="net" id="o_fin_ptu_n">$0.00</td></tr>
+              <tr><td>Bonos pendientes</td><td>Manual</td><td id="o_fin_bonos_b">$0.00</td><td class="isr" id="o_fin_bonos_i">$0.00</td><td class="net" id="o_fin_bonos_n">$0.00</td></tr>
+              <tr><td>Comisiones / variable</td><td>Manual</td><td id="o_fin_comisiones_b">$0.00</td><td class="isr" id="o_fin_comisiones_i">$0.00</td><td class="net" id="o_fin_comisiones_n">$0.00</td></tr>
+              <tr><td>Otros pagos pendientes</td><td>Manual</td><td id="o_fin_otros_b">$0.00</td><td class="isr" id="o_fin_otros_i">$0.00</td><td class="net" id="o_fin_otros_n">$0.00</td></tr>
+            </tbody>
+          </table>
+
+          <div class="notes" style="margin-top: 16px;">
+            Finiquito estimado para renuncia o separación normal. No incluye indemnización por despido, prima de antigüedad ni salarios caídos.
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTAS -->
+      <div class="col-full">
+        <div class="notes">
+          <ul>
+            <li data-i18n="n1">Tarifa ISR mensual 2026 (Anexo 8 RMF 2026, Art. 96 LISR). UMA 2026: $3,439.46 mensual / $113.14 diaria.</li>
+            <li data-i18n="n2">Aguinaldo, prima vacacional, PTU y bonos anuales se prorratean por días/365. PTU requiere mínimo 60 días trabajados.</li>
+            <li data-i18n="n3">Topes exentos: aguinaldo 30 UMAs, prima vacacional y PTU 15 UMAs cada uno.</li>
+            <li data-i18n="n4">ISR de prestaciones calculado por acumulación al mes (preciso).</li>
+            <li data-i18n="n5">El fondo de ahorro del trabajador se descuenta del neto mensual; el del patrón es beneficio adicional.</li>
+            <li data-i18n="n6">Cálculo orientativo; los recibos reales pueden variar por ajustes anuales, impuestos locales o régimen específico.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIEW: COMPARE -->
+<div class="view" id="view-compare">
+  <div class="card">
+    <div class="card-title">
+      <span class="card-title-num">⇄</span>
+      <span data-i18n="title-compare">Comparación de propuestas</span>
+    </div>
+    <div class="card-sub" data-i18n="sub-compare">★ marca el mejor valor en cada categoría.</div>
+    <div id="compare-container" style="overflow-x: auto;"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div data-i18n="footer1">Todos los cálculos se procesan localmente en tu navegador.</div>
+  <div data-i18n="footer2">Tus datos no se envían a ningún servidor. Para guardarlos, usa el botón <strong>Compartir</strong>.</div>
+</div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Listo</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Nueva propuesta</h3>
+    <p id="modal-text">Dale un nombre a esta propuesta.</p>
+    <input type="text" class="modal-input" id="modal-input" placeholder="Ej. JP Morgan">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modal-cancel" data-i18n="cancel">Cancelar</button>
+      <button class="btn btn-primary" id="modal-ok" data-i18n="accept">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONSTANTES FISCALES 2026
+// ============================================================
+const UMA_MES = 3439.46;
+const UMA_DIA = 113.14;
+const SUBSIDIO = 536.22;
+const SUBSIDIO_TOPE = 10171;
+const IMSS_PCT = 0.02842;
+
+const TARIFA = [
+  [0.01,      844.59,     0.00,     0.0192],
+  [844.60,    7168.51,    16.22,    0.0640],
+  [7168.52,   12598.02,   420.95,   0.1088],
+  [12598.03,  14644.64,   1011.68,  0.1600],
+  [14644.65,  17533.64,   1339.14,  0.1792],
+  [17533.65,  35362.83,   1856.84,  0.2136],
+  [35362.84,  55736.68,   5665.16,  0.2352],
+  [55736.69,  106410.50,  10457.09, 0.3000],
+  [106410.51, 141880.66,  25659.23, 0.3200],
+  [141880.67, 425641.99,  37009.69, 0.3400],
+  [425642.00, 9999999999, 133536.07,0.3500],
+];
+
+// ============================================================
+// i18n
+// ============================================================
+const TRANSLATIONS = {
+  es: {
+    'share': 'Compartir',
+    'title-prop': 'Identificación y periodo',
+    'sub-prop': 'Define la oferta, las fechas y el sueldo bruto.',
+    'empresa': 'Empresa / Puesto',
+    'ubicacion': 'Ubicación',
+    'modalidad': 'Modalidad',
+    'bruto': 'Sueldo bruto mensual',
+    'fec_ini': 'Fecha de inicio',
+    'fec_fin': 'Fecha de fin',
+    'dias': 'Días en el periodo',
+    'meses': 'Meses',
+    'factor': 'Factor anual',
+    'title-ret': 'Retenciones mensuales',
+    'sub-ret': 'Desglose del cálculo del ISR e IMSS sobre tu sueldo.',
+    'bruto-mes': 'Sueldo bruto',
+    'lim_inf': 'Límite inferior',
+    'excedente': 'Excedente del límite inferior',
+    'pct_exc': '% sobre excedente',
+    'imp_marg': 'Impuesto marginal',
+    'cuota_fija': 'Cuota fija',
+    'isr': 'ISR',
+    'imss': 'IMSS (cuotas obrero)',
+    'subsidio': 'Subsidio al empleo',
+    'result-net-label': 'Sueldo neto mensual',
+    'quincenal': 'Quincenal',
+    'antes_fa': 'Antes de fondo',
+    'title-fa': 'Fondo de ahorro',
+    'sub-fa': 'Tu aportación se descuenta del neto; la del patrón es beneficio adicional exento.',
+    'aplica_fa': '¿Aplica?',
+    'pct_emp': 'Aportación trabajador',
+    'pct_pat': 'Aportación patrón',
+    'aport_emp': 'Aportación mensual (trabajador)',
+    'aport_pat': 'Aportación mensual (patrón)',
+    'fa_total': 'Fondo de ahorro del periodo (ambas partes)',
+    'title-prest': 'Prestaciones de ley (proporcionales al periodo)',
+    'sub-prest': 'Aguinaldo, prima vacacional y PTU con cálculo neto (ISR acumulado al mes).',
+    'dias_agui': 'Días aguinaldo',
+    'dias_vac': 'Días vacaciones',
+    'pct_prima': '% prima vacacional',
+    'aplica_ptu': '¿Aplica PTU?',
+    'ptu_anual': 'PTU anual estimado',
+    'ptu_hint': '(referencia año completo)',
+    'th_bruto': 'Bruto',
+    'th_exento': 'Exento',
+    'th_gravable': 'Gravable',
+    'th_isr': 'ISR adic.',
+    'th_neto': 'Neto',
+    'aguinaldo': 'Aguinaldo',
+    'prima': 'Prima vacacional',
+    'ptu': 'PTU',
+    'title-benef': 'Beneficios adicionales',
+    'sub-benef': 'Mensuales en pesos. Vales, seguros y otros beneficios.',
+    'b_vales': 'Vales de despensa',
+    'b_comida': 'Vales / apoyo de comida',
+    'b_sgmm': 'SGMM (prima anual ÷ 12)',
+    'b_vida': 'Seguro de vida (anual ÷ 12)',
+    'b_auto': 'Seguro de auto (anual ÷ 12)',
+    'b_transp': 'Transporte / gasolina / auto',
+    'b_cel': 'Apoyo de celular',
+    'b_pens': 'Pensiones / retiro privado',
+    'b_caja': 'Caja de ahorro',
+    'b_cap': 'Capacitación / educación',
+    'b_otros': 'Otros beneficios',
+    'b_dias_extra': 'Días extra de vacaciones',
+    'b_dias_hint': '(días/año)',
+    'title-bonos': 'Bonos anuales',
+    'sub-bonos': '100% gravables. Se prorratean por periodo (excepto firma).',
+    'bon_firma': 'Bono de firma',
+    'firma_hint': '(una sola vez)',
+    'bon_anual': 'Bono anual / desempeño',
+    'bon_stock': 'Stock options / RSUs',
+    'bon_otros': 'Otros bonos anuales',
+    'comp_total': 'Compensación total neta del periodo',
+    'mensual_eq': 'Mensual equivalente',
+    'anualizada': 'Anualizada',
+    'bruto_periodo': 'Bruto del periodo',
+    'ratio_neto': 'Ratio neto/bruto',
+    'mult_prest': 'Multiplicador',
+    'title-compare': 'Comparación de propuestas',
+    'sub-compare': '★ marca el mejor valor en cada categoría.',
+    'n1': 'Tarifa ISR mensual 2026 (Anexo 8 RMF 2026, Art. 96 LISR). UMA 2026: $3,439.46 mensual / $113.14 diaria.',
+    'n2': 'Aguinaldo, prima vacacional, PTU y bonos anuales se prorratean por días/365. PTU requiere mínimo 60 días trabajados.',
+    'n3': 'Topes exentos: aguinaldo 30 UMAs, prima vacacional y PTU 15 UMAs cada uno.',
+    'n4': 'ISR de prestaciones calculado por acumulación al mes (preciso).',
+    'n5': 'El fondo de ahorro del trabajador se descuenta del neto mensual; el del patrón es beneficio adicional.',
+    'n6': 'Cálculo orientativo; los recibos reales pueden variar por ajustes anuales, impuestos locales o régimen específico.',
+    'footer1': 'Todos los cálculos se procesan localmente en tu navegador.',
+    'footer2': 'Tus datos no se envían a ningún servidor. Para guardarlos, usa el botón Compartir.',
+    'cancel': 'Cancelar',
+    'accept': 'Aceptar',
+    'header-sub': 'México · Tarifa ISR Mensual 2026 · Cálculos basados en Art. 96 LISR',
+    'app-title': 'Calculadora de Sueldo Neto',
+    'compare': 'Comparar',
+    'new_prop': 'Nueva propuesta',
+    'name_prop': 'Dale un nombre a esta propuesta.',
+    'add_tab': '+ Nueva',
+    'delete_confirm': '¿Eliminar esta propuesta?',
+    'copied_link': 'Link copiado al portapapeles',
+    'best_concept': 'Mejor',
+  }
+};
+
+let currentTheme = 'light';
+
+// ============================================================
+// CÁLCULOS
+// ============================================================
+function calcISR(ingreso) {
+  if (ingreso <= 0) return 0;
+  for (const [li, ls, cf, pct] of TARIFA) {
+    if (ingreso >= li && ingreso <= ls) {
+      return cf + (ingreso - li) * pct;
+    }
+  }
+  return 0;
+}
+
+function calcISRRow(ingreso) {
+  if (ingreso <= 0) return { liminf: 0, exc: 0, pct: 0, marg: 0, cuota: 0, isr: 0 };
+  for (const [li, ls, cf, pct] of TARIFA) {
+    if (ingreso >= li && ingreso <= ls) {
+      const exc = ingreso - li;
+      return { liminf: li, exc: exc, pct: pct, marg: exc * pct, cuota: cf, isr: cf + exc * pct };
+    }
+  }
+  return { liminf: 0, exc: 0, pct: 0, marg: 0, cuota: 0, isr: 0 };
+}
+
+function daysBetween(start, end) {
+  const d1 = parseLocalDate(start);
+  const d2 = parseLocalDate(end);
+  if (!d1 || !d2 || d2 < d1) return 0;
+  return Math.round((d2 - d1) / 86400000) + 1;
+}
+
+function parseLocalDate(value) {
+  if (!value) return null;
+  const [y, m, d] = value.split('-').map(Number);
+  if (!y || !m || !d) return null;
+  return new Date(y, m - 1, d);
+}
+
+function formatDate(value) {
+  const d = value instanceof Date ? value : parseLocalDate(value);
+  if (!d) return '—';
+  return d.toLocaleDateString('es-MX', { year: 'numeric', month: '2-digit', day: '2-digit' });
+}
+
+function addMonths(date, months) {
+  const d = new Date(date.getTime());
+  const day = d.getDate();
+  d.setMonth(d.getMonth() + months);
+  if (d.getDate() !== day) d.setDate(0);
+  return d;
+}
+
+function getFiderhExtras(data) {
+  try {
+    const parsed = JSON.parse(data.fiderh_extras_json || '[]');
+    return Array.isArray(parsed)
+      ? parsed
+          .map(x => ({ fecha: x.fecha || '', monto: +x.monto || 0, concepto: x.concepto || '' }))
+          .filter(x => x.fecha && x.monto > 0)
+      : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function calcFiderh(data, periodStart, periodEnd, netoMensual, quincenal) {
+  const aplica = data.fiderh_aplica === 'SI';
+  const principal = aplica ? (+data.fiderh_monto || 0) : 0;
+  const cpp = +data.fiderh_cpp || 0;
+  const annualRate = (cpp * 0.75) / 100;
+  const quarterlyRate = annualRate / 4;
+  const totalPayments = Math.max(1, Math.round(+data.fiderh_pagos || 40));
+  const firstPaymentDate = parseLocalDate(data.fiderh_primer_pago);
+  const includeGrace = data.fiderh_gracia !== 'NO';
+  const monthlyRate = annualRate / 12;
+  const graceDeferredInterest = includeGrace ? principal * monthlyRate * 9 : 0;
+  const graceInitialCharge = includeGrace ? principal * monthlyRate * 3 : 0;
+  const graceInterest = graceDeferredInterest + graceInitialCharge;
+  const gracePerPayment = totalPayments > 0 ? graceDeferredInterest / totalPayments : 0;
+  const extras = getFiderhExtras(data).sort((a, b) => parseLocalDate(a.fecha) - parseLocalDate(b.fecha));
+
+  const empty = {
+    aplica, principal, cpp, annualRate, monthlyRate, graceInterest, graceDeferredInterest,
+    graceInitialCharge, gracePerPayment, schedule: [], periodTotal: 0,
+    periodBaseTotal: 0, periodExtraTotal: 0, paymentReference: 0, monthlyImpact: 0,
+    biweeklyImpact: 0, netoAfterMonthly: netoMensual, quincenalAfter: quincenal,
+    compAfter: 0
+  };
+  if (!aplica || principal <= 0 || !firstPaymentDate) return empty;
+
+  const basePayment = quarterlyRate > 0
+    ? principal * quarterlyRate / (1 - Math.pow(1 + quarterlyRate, -totalPayments))
+    : principal / totalPayments;
+
+  let balance = principal;
+  let graceRemaining = graceDeferredInterest;
+  const schedule = [];
+  for (let i = 1; i <= totalPayments; i++) {
+    const date = addMonths(firstPaymentDate, (i - 1) * 3);
+    const interest = balance * quarterlyRate;
+    const scheduledWithoutGrace = balance > 0 ? Math.min(basePayment, balance + interest) : 0;
+    const scheduledCapital = Math.max(0, Math.min(balance, scheduledWithoutGrace - interest));
+    let extra = 0;
+    const appliedConcepts = [];
+    extras.forEach(x => {
+      if (x._applied) return;
+      const extraDate = parseLocalDate(x.fecha);
+      if (extraDate && extraDate <= date) {
+        extra += x.monto;
+        appliedConcepts.push(x.concepto || 'Extra');
+        x._applied = true;
+      }
+    });
+    const extraCapital = Math.min(Math.max(0, balance - scheduledCapital), extra);
+    const graceCharge = Math.min(gracePerPayment, graceRemaining);
+    const graceInitial = i === 1 ? graceInitialCharge : 0;
+    const capital = scheduledCapital + extraCapital;
+    balance = Math.max(0, balance - capital);
+    graceRemaining = Math.max(0, graceRemaining - graceCharge);
+    const total = scheduledWithoutGrace + graceCharge + graceInitial + extraCapital;
+    schedule.push({
+      n: i, date, startingBalance: balance + capital, interest, basePayment: scheduledWithoutGrace,
+      graceCharge, graceInitial, extra: extraCapital, capital, total, endingBalance: balance,
+      concepts: appliedConcepts.join(', ')
+    });
+  }
+
+  const start = parseLocalDate(periodStart);
+  const end = parseLocalDate(periodEnd);
+  const periodRows = schedule.filter(row => start && end && row.date >= start && row.date <= end);
+  const periodTotal = periodRows.reduce((sum, row) => sum + row.total, 0);
+  const periodBaseTotal = periodRows.reduce((sum, row) => sum + row.basePayment + row.graceCharge + row.graceInitial, 0);
+  const periodExtraTotal = periodRows.reduce((sum, row) => sum + row.extra, 0);
+  const referenceRow = periodRows[0] || schedule[0];
+  const paymentReference = referenceRow ? referenceRow.total : 0;
+  const monthlyImpact = paymentReference / 3;
+  const biweeklyImpact = paymentReference / 6;
+
+  return {
+    aplica, principal, cpp, annualRate, monthlyRate, graceInterest, graceDeferredInterest,
+    graceInitialCharge, gracePerPayment, schedule, periodTotal,
+    periodBaseTotal, periodExtraTotal, paymentReference, monthlyImpact, biweeklyImpact,
+    netoAfterMonthly: netoMensual - monthlyImpact,
+    quincenalAfter: quincenal - biweeklyImpact,
+    compAfter: 0
+  };
+}
+
+function calcIpade(data, periodStart, periodEnd, netoMensual, quincenal) {
+  const aplica = data.ipade_aplica === 'SI';
+  const principal = aplica ? (+data.ipade_monto || 0) : 0;
+  const tiie = +data.ipade_tiie || 0;
+  const annualRate = (tiie + 4) / 100;
+  const monthlyRate = annualRate / 12;
+  const totalPayments = Math.max(1, Math.round(+data.ipade_pagos || 40));
+  const firstPaymentDate = parseLocalDate(data.ipade_primer_pago);
+
+  const empty = {
+    aplica, principal, tiie, annualRate, monthlyRate, schedule: [], periodTotal: 0,
+    paymentReference: 0, monthlyImpact: 0, biweeklyImpact: 0,
+    netoAfterMonthly: netoMensual, quincenalAfter: quincenal
+  };
+  if (!aplica || principal <= 0 || !firstPaymentDate) return empty;
+
+  const payment = monthlyRate > 0
+    ? principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -totalPayments))
+    : principal / totalPayments;
+
+  let balance = principal;
+  const schedule = [];
+  for (let i = 1; i <= totalPayments; i++) {
+    const date = addMonths(firstPaymentDate, i - 1);
+    const interest = balance * monthlyRate;
+    const total = Math.min(payment, balance + interest);
+    const capital = Math.max(0, Math.min(balance, total - interest));
+    const startingBalance = balance;
+    balance = Math.max(0, balance - capital);
+    schedule.push({ n: i, date, startingBalance, interest, capital, total, endingBalance: balance });
+  }
+
+  const start = parseLocalDate(periodStart);
+  const end = parseLocalDate(periodEnd);
+  const periodRows = schedule.filter(row => start && end && row.date >= start && row.date <= end);
+  const periodTotal = periodRows.reduce((sum, row) => sum + row.total, 0);
+  const referenceRow = periodRows[0] || schedule[0];
+  const paymentReference = referenceRow ? referenceRow.total : 0;
+
+  return {
+    aplica, principal, tiie, annualRate, monthlyRate, schedule, periodTotal,
+    paymentReference, monthlyImpact: paymentReference, biweeklyImpact: paymentReference / 2,
+    netoAfterMonthly: netoMensual - paymentReference,
+    quincenalAfter: quincenal - (paymentReference / 2)
+  };
+}
+
+function getSalaryHistory(data) {
+  try {
+    const parsed = JSON.parse(data.fin_salary_json || '[]');
+    return Array.isArray(parsed)
+      ? parsed
+          .map(x => ({ fecha: x.fecha || '', sueldo: +x.sueldo || 0, concepto: x.concepto || '' }))
+          .filter(x => x.fecha && x.sueldo > 0)
+          .sort((a, b) => parseLocalDate(a.fecha) - parseLocalDate(b.fecha))
+      : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function fullYearsBetween(start, end) {
+  if (!start || !end || end < start) return 0;
+  let years = end.getFullYear() - start.getFullYear();
+  const anniversary = new Date(end.getFullYear(), start.getMonth(), start.getDate());
+  if (end < anniversary) years--;
+  return Math.max(0, years);
+}
+
+function lastAnniversary(start, end) {
+  const years = fullYearsBetween(start, end);
+  return new Date(start.getFullYear() + years, start.getMonth(), start.getDate());
+}
+
+function vacationDaysForServiceYear(serviceYear) {
+  if (serviceYear <= 0) return 0;
+  if (serviceYear === 1) return 12;
+  if (serviceYear <= 5) return 12 + (serviceYear - 1) * 2;
+  return 20 + Math.ceil((serviceYear - 5) / 5) * 2;
+}
+
+function salaryAtDate(history, fallbackSalary, date) {
+  let salary = fallbackSalary;
+  history.forEach(row => {
+    const rowDate = parseLocalDate(row.fecha);
+    if (rowDate && date && rowDate <= date) salary = row.sueldo;
+  });
+  return salary;
+}
+
+function pendingSalaryByHistory(history, fallbackSalary, startDate, endDate) {
+  if (!startDate || !endDate || endDate < startDate) return { amount: 0, days: 0 };
+  const points = history
+    .map(row => ({ date: parseLocalDate(row.fecha), salary: row.sueldo }))
+    .filter(row => row.date && row.salary > 0 && row.date >= startDate && row.date <= endDate)
+    .sort((a, b) => a.date - b.date);
+  let cursor = new Date(startDate.getTime());
+  let amount = 0;
+  let days = 0;
+  for (let i = 0; i <= points.length; i++) {
+    const nextDate = points[i]?.date || addMonths(endDate, 0);
+    const segmentEnd = points[i] ? new Date(nextDate.getTime() - 86400000) : endDate;
+    if (segmentEnd >= cursor) {
+      const segmentDays = Math.round((segmentEnd - cursor) / 86400000) + 1;
+      const salary = salaryAtDate(history, fallbackSalary, cursor);
+      amount += (salary / 30) * segmentDays;
+      days += segmentDays;
+    }
+    if (points[i]) cursor = new Date(points[i].date.getTime());
+  }
+  return { amount, days };
+}
+
+function calcTerminationTax(baseMonthlySalary, amount, exempt = 0, applyTax = true) {
+  if (!applyTax || amount <= 0) return 0;
+  const taxable = Math.max(0, amount - exempt);
+  if (taxable <= 0) return 0;
+  return -(calcISR(baseMonthlySalary + taxable) - calcISR(baseMonthlySalary));
+}
+
+function calcFiniquito(data) {
+  const start = parseLocalDate(data.fin_ingreso);
+  const end = parseLocalDate(data.fin_baja);
+  const lastPaid = parseLocalDate(data.fin_ultimo_pagado);
+  const currentSalary = +data.fin_sueldo_actual || +data.bruto || 0;
+  const history = data.fin_historial_modo === 'AVANZADO' ? getSalaryHistory(data) : [];
+  const salaryAtEnd = salaryAtDate(history, currentSalary, end);
+  const dailySalary = salaryAtEnd / 30;
+  const yearsCompleted = fullYearsBetween(start, end);
+  const serviceYear = yearsCompleted + 1;
+  const annualVacationDays = vacationDaysForServiceYear(serviceYear);
+  const anniversary = start && end ? lastAnniversary(start, end) : null;
+  const daysInCurrentCycle = anniversary && end ? Math.max(0, Math.round((end - anniversary) / 86400000) + 1) : 0;
+  const vacationGenerated = annualVacationDays * (daysInCurrentCycle / 365);
+  const vacationTaken = +data.fin_vac_tomadas || 0;
+  const previousVacation = +data.fin_vac_pend_ant || 0;
+  const vacationPending = Math.max(0, previousVacation + vacationGenerated - vacationTaken);
+
+  const pendingStart = lastPaid ? new Date(lastPaid.getTime() + 86400000) : null;
+  const pendingSalary = pendingSalaryByHistory(history, currentSalary, pendingStart, end);
+
+  const yearStart = end ? new Date(end.getFullYear(), 0, 1) : null;
+  const workedYearStart = start && yearStart && start > yearStart ? start : yearStart;
+  const daysWorkedYear = workedYearStart && end ? Math.max(0, Math.round((end - workedYearStart) / 86400000) + 1) : 0;
+  const aguinaldoPaid = data.fin_agui_pagado === 'SI';
+  const aguinaldoDays = +data.fin_dias_agui || 15;
+  const aguinaldo = aguinaldoPaid ? 0 : dailySalary * aguinaldoDays * (daysWorkedYear / 365);
+  const vacationPay = dailySalary * vacationPending;
+  const vacationPremium = vacationPay * ((+data.fin_pct_prima || 25) / 100);
+  const ptuPending = +data.fin_ptu || 0;
+  const bonusPending = +data.fin_bonos || 0;
+  const commissionsPending = +data.fin_comisiones || 0;
+  const otherPayments = +data.fin_otros || 0;
+  const applyTax = data.fin_isr_aplica !== 'NO';
+
+  const aguiExempt = Math.min(aguinaldo, 30 * UMA_DIA);
+  const primaExempt = Math.min(vacationPremium, 15 * UMA_DIA);
+  const taxSalary = calcTerminationTax(salaryAtEnd, pendingSalary.amount, 0, applyTax);
+  const taxAguinaldo = calcTerminationTax(salaryAtEnd, aguinaldo, aguiExempt, applyTax);
+  const taxVacation = calcTerminationTax(salaryAtEnd, vacationPay, 0, applyTax);
+  const taxPremium = calcTerminationTax(salaryAtEnd, vacationPremium, primaExempt, applyTax);
+  const taxPtu = calcTerminationTax(salaryAtEnd, ptuPending, Math.min(ptuPending, 15 * UMA_DIA), applyTax);
+  const taxBonus = calcTerminationTax(salaryAtEnd, bonusPending, 0, applyTax);
+  const taxCommissions = calcTerminationTax(salaryAtEnd, commissionsPending, 0, applyTax);
+  const taxOther = calcTerminationTax(salaryAtEnd, otherPayments, 0, applyTax);
+  const gross = pendingSalary.amount + aguinaldo + vacationPay + vacationPremium +
+    ptuPending + bonusPending + commissionsPending + otherPayments;
+  const tax = taxSalary + taxAguinaldo + taxVacation + taxPremium + taxPtu + taxBonus + taxCommissions + taxOther;
+
+  return {
+    start, end, salaryAtEnd, dailySalary, yearsCompleted, serviceYear, annualVacationDays,
+    daysInCurrentCycle, vacationGenerated, vacationPending, pendingSalary, daysWorkedYear,
+    aguinaldo, vacationPay, vacationPremium, ptuPending, bonusPending, commissionsPending,
+    otherPayments, gross, tax, net: gross + tax,
+    taxes: {
+      salary: taxSalary, aguinaldo: taxAguinaldo, vacation: taxVacation, premium: taxPremium,
+      ptu: taxPtu, bonus: taxBonus, commissions: taxCommissions, other: taxOther
+    }
+  };
+}
+
+function calculate(data) {
+  const bruto = +data.bruto || 0;
+  const dias = daysBetween(data.fec_ini, data.fec_fin);
+  const meses = dias / 30.4167;
+  const factor = dias / 365;
+
+  // ISR mensual
+  const isrRow = calcISRRow(bruto);
+  const isr = -isrRow.isr;
+  const imss = -Math.min(bruto, 25 * UMA_MES) * IMSS_PCT;
+  const subsidio = bruto <= SUBSIDIO_TOPE ? SUBSIDIO : 0;
+  const netoSinFA = bruto + isr + imss + subsidio;
+
+  // Fondo de ahorro
+  const faAplica = data.fa_aplica === 'SI';
+  const faPctEmp = (+data.fa_emp || 0) / 100;
+  const faPctPat = (+data.fa_pat || 0) / 100;
+  const faAportEmp = faAplica ? bruto * faPctEmp : 0;
+  const faAportPat = faAplica ? bruto * faPctPat : 0;
+  const faTotal = (faAportEmp + faAportPat) * meses;
+
+  const neto = netoSinFA - faAportEmp;
+  const quincenal = neto / 2;
+
+  // Prestaciones de ley con cálculo neto
+  const calcPrest = (bruto_p, exento) => {
+    const gravable = Math.max(0, bruto_p - exento);
+    const isrTotal = calcISR(bruto + gravable);
+    const isrBase = calcISR(bruto);
+    const isrAdic = -(isrTotal - isrBase);
+    return { b: bruto_p, e: exento, g: gravable, i: isrAdic, n: bruto_p + isrAdic };
+  };
+
+  const aguiBruto = (bruto / 30) * (+data.dias_agui || 0) * factor;
+  const agui = calcPrest(aguiBruto, Math.min(aguiBruto, 30 * UMA_DIA));
+
+  const primaBruto = (bruto / 30) * (+data.dias_vac || 0) * ((+data.pct_prima || 0) / 100) * factor;
+  const prima = calcPrest(primaBruto, Math.min(primaBruto, 15 * UMA_DIA));
+
+  const ptuAplica = data.ptu_aplica === 'SI' && dias >= 60;
+  const ptuBruto = ptuAplica ? (+data.ptu_input || 0) * factor : 0;
+  const ptu = calcPrest(ptuBruto, Math.min(ptuBruto, 15 * UMA_DIA));
+
+  // Bonos (100% gravable)
+  const calcBono = (b) => {
+    if (b <= 0) return { b: 0, i: 0, n: 0 };
+    const isrTotal = calcISR(bruto + b);
+    const isrBase = calcISR(bruto);
+    const isrAdic = -(isrTotal - isrBase);
+    return { b: b, i: isrAdic, n: b + isrAdic };
+  };
+
+  const bnFirma = calcBono(+data.bn_firma || 0);  // no se prorratea
+  const bnAnual = calcBono((+data.bn_anual || 0) * factor);
+  const bnStock = calcBono((+data.bn_stock || 0) * factor);
+  const bnOtros = calcBono((+data.bn_otros || 0) * factor);
+
+  // Beneficios
+  const benefMes = (+data.b_vales || 0) + (+data.b_comida || 0) + (+data.b_sgmm || 0) +
+                   (+data.b_vida || 0) + (+data.b_auto || 0) + (+data.b_transp || 0) +
+                   (+data.b_cel || 0) + (+data.b_pens || 0) + (+data.b_caja || 0) +
+                   (+data.b_cap || 0) + (+data.b_otros || 0);
+  const benefPeriodo = benefMes * meses;
+  const diasExtraVal = (bruto / 30) * (+data.b_dias_extra || 0) * (1 + (+data.pct_prima || 0) / 100) * factor;
+
+  // Totales
+  const sueldoPeriodo = neto * meses;
+  // Bruto del periodo: lo que recibirías SIN retenciones de ISR/IMSS.
+  // Incluye: sueldo bruto + brutos de prestaciones + beneficios + bonos brutos + parte PATRÓN del fondo
+  // (la parte trabajador del fondo ya está dentro del sueldo bruto, no se duplica).
+  const brutoPeriodo = bruto * meses + agui.b + prima.b + ptu.b + (faAportPat * meses) + benefPeriodo + diasExtraVal +
+                       bnFirma.b + bnAnual.b + bnStock.b + bnOtros.b;
+  const compTotal = sueldoPeriodo + agui.n + prima.n + ptu.n + faTotal + benefPeriodo + diasExtraVal +
+                    bnFirma.n + bnAnual.n + bnStock.n + bnOtros.n;
+  const mensualEq = meses > 0 ? compTotal / meses : 0;
+  const anualizada = mensualEq * 12;
+  const ratio = bruto > 0 ? netoSinFA / bruto : 0;
+  const mult = (bruto > 0 && meses > 0) ? compTotal / (bruto * meses) : 0;
+  const fiderh = calcFiderh(data, data.fec_ini, data.fec_fin, neto, quincenal);
+  const ipade = calcIpade(data, data.fec_ini, data.fec_fin, neto, quincenal);
+  const creditsPeriodTotal = fiderh.periodTotal + ipade.periodTotal;
+  const compAfterCredits = compTotal - creditsPeriodTotal;
+  fiderh.compAfter = compAfterCredits;
+  const mensualEqAfter = meses > 0 ? compAfterCredits / meses : 0;
+  const anualizadaAfter = mensualEqAfter * 12;
+  const finiquito = calcFiniquito(data);
+
+  return {
+    dias, meses, factor, bruto, isrRow, isr, imss, subsidio, netoSinFA, neto, quincenal,
+    faAportEmp, faAportPat, faTotal,
+    agui, prima, ptu, bnFirma, bnAnual, bnStock, bnOtros,
+    benefMes, benefPeriodo, diasExtraVal,
+    sueldoPeriodo, brutoPeriodo, compTotal, mensualEq, anualizada, ratio, mult,
+    fiderh, ipade, creditsPeriodTotal,
+    compTotalAfterCredits: compAfterCredits, mensualEqAfterCredits: mensualEqAfter,
+    anualizadaAfterCredits: anualizadaAfter,
+    compTotalAfterFiderh: compAfterCredits, mensualEqAfterFiderh: mensualEqAfter,
+    anualizadaAfterFiderh: anualizadaAfter, finiquito
+  };
+}
+
+// ============================================================
+// FORMATO
+// ============================================================
+const fmt = n => {
+  const sign = n < 0 ? '−' : '';
+  const abs = Math.abs(n);
+  return sign + '$' + abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+
+const fmtPct = n => (n * 100).toFixed(2) + '%';
+
+// ============================================================
+// DOM HELPERS
+// ============================================================
+const $ = id => document.getElementById(id);
+const setVal = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+const setClass = (id, cls) => { const e = $(id); if (e) e.className = cls; };
+
+// ============================================================
+// STATE (propuestas guardadas)
+// ============================================================
+const STORAGE_KEY = 'mx_salary_calc_v1';
+
+const INPUT_IDS = ['i_empresa','i_ubicacion','i_modalidad','i_bruto','i_fec_ini','i_fec_fin',
+  'i_fa_aplica','i_fa_emp','i_fa_pat',
+  'i_dias_agui','i_dias_vac','i_pct_prima','i_ptu_aplica','i_ptu_input',
+  'b_vales','b_comida','b_sgmm','b_vida','b_auto','b_transp','b_cel','b_pens','b_caja','b_cap','b_otros','b_dias_extra',
+  'bn_firma','bn_anual','bn_stock','bn_otros',
+  'fiderh_aplica','fiderh_monto','fiderh_cpp','fiderh_primer_pago','fiderh_pagos','fiderh_gracia','fiderh_extras_json',
+  'ipade_aplica','ipade_monto','ipade_tiie','ipade_primer_pago','ipade_pagos',
+  'fin_ingreso','fin_baja','fin_ultimo_pagado','fin_sueldo_actual','fin_dias_agui','fin_pct_prima',
+  'fin_vac_tomadas','fin_vac_pend_ant','fin_agui_pagado','fin_ptu','fin_bonos','fin_comisiones',
+  'fin_otros','fin_isr_aplica','fin_historial_modo','fin_salary_json'];
+
+function inputDataKey(id) {
+  return id.replace(/^i_/, '').replace(/^b_/, 'b_').replace(/^bn_/, 'bn_');
+}
+
+function readForm() {
+  syncFiderhExtras();
+  syncSalaryHistory();
+  const data = {};
+  INPUT_IDS.forEach(id => {
+    const key = inputDataKey(id);
+    const el = $(id);
+    if (el) data[key] = el.value;
+  });
+  return data;
+}
+
+function writeForm(data) {
+  INPUT_IDS.forEach(id => {
+    const key = inputDataKey(id);
+    const el = $(id);
+    if (el && data[key] !== undefined) {
+      el.value = data[key];
+    }
+  });
+  renderFiderhExtras(getFiderhExtras(data));
+  renderSalaryHistory(getSalaryHistory(data));
+}
+
+function createBlankProposalData() {
+  const data = {};
+  INPUT_IDS.forEach(id => {
+    data[inputDataKey(id)] = '';
+  });
+  return {
+    ...data,
+    fec_ini: '2026-01-01',
+    fec_fin: '2026-12-31',
+    fa_aplica: 'NO',
+    ptu_aplica: 'NO',
+    fiderh_aplica: 'NO',
+    fiderh_pagos: '40',
+    fiderh_gracia: 'SI',
+    ipade_aplica: 'NO',
+    ipade_pagos: '40',
+    fin_isr_aplica: 'SI',
+    fin_historial_modo: 'SIMPLE'
+  };
+}
+
+let state = {
+  proposals: [
+    { id: '1', name: 'Propuesta 1', data: null }
+  ],
+  active: '1'
+};
+
+function saveState() {
+  // Actualizar la propuesta activa con datos actuales del form
+  const p = state.proposals.find(p => p.id === state.active);
+  if (p) p.data = readForm();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) {
+      const parsed = JSON.parse(s);
+      if (parsed.proposals && parsed.proposals.length > 0) {
+        state = parsed;
+      }
+    }
+  } catch (e) {
+    console.error('Error loading state', e);
+  }
+}
+
+function switchProposal(id) {
+  // Guardar la actual antes de cambiar
+  const current = state.proposals.find(p => p.id === state.active);
+  if (current) current.data = readForm();
+
+  state.active = id;
+  const next = state.proposals.find(p => p.id === id);
+  if (next && next.data) {
+    writeForm(next.data);
+  }
+  renderTabs();
+  // Mostrar vista propuesta
+  $('view-prop').classList.add('active');
+  $('view-compare').classList.remove('active');
+  update();
+  saveState();
+}
+
+function newProposal() {
+  openModal(t('new_prop'), t('name_prop'), '', (name) => {
+    if (!name) return;
+    // Guardar actual
+    const current = state.proposals.find(p => p.id === state.active);
+    if (current) current.data = readForm();
+    // Crear una propuesta limpia para capturar desde cero.
+    const id = Date.now().toString();
+    const blankData = createBlankProposalData();
+    state.proposals.push({ id, name, data: blankData });
+    state.active = id;
+    writeForm(blankData);
+    renderTabs();
+    // Mostrar vista propuesta
+    $('view-prop').classList.add('active');
+    $('view-compare').classList.remove('active');
+    update();
+    saveState();
+  });
+}
+
+function deleteProposal(id) {
+  if (state.proposals.length <= 1) {
+    toast('No puedes eliminar la única propuesta');
+    return;
+  }
+  if (!confirm(t('delete_confirm'))) return;
+  state.proposals = state.proposals.filter(p => p.id !== id);
+  if (state.active === id) state.active = state.proposals[0].id;
+  const active = state.proposals.find(p => p.id === state.active);
+  if (active && active.data) writeForm(active.data);
+  renderTabs();
+  update();
+  saveState();
+}
+
+function renameProposal(id) {
+  const p = state.proposals.find(p => p.id === id);
+  if (!p) return;
+  openModal(t('new_prop'), t('name_prop'), p.name, (name) => {
+    if (!name) return;
+    p.name = name;
+    renderTabs();
+    saveState();
+  });
+}
+
+function renderTabs() {
+  const bar = $('tabs-bar');
+  bar.innerHTML = '';
+  state.proposals.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (p.id === state.active ? ' active' : '');
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = p.name;
+    nameSpan.ondblclick = (e) => { e.stopPropagation(); renameProposal(p.id); };
+    btn.appendChild(nameSpan);
+    if (state.proposals.length > 1) {
+      const x = document.createElement('span');
+      x.className = 'close-x';
+      x.textContent = '×';
+      x.onclick = (e) => { e.stopPropagation(); deleteProposal(p.id); };
+      btn.appendChild(x);
+    }
+    btn.onclick = () => switchProposal(p.id);
+    bar.appendChild(btn);
+  });
+  // Botón nueva
+  const add = document.createElement('button');
+  add.className = 'tab add-tab';
+  add.textContent = t('add_tab');
+  add.onclick = newProposal;
+  bar.appendChild(add);
+  // Botón comparar
+  const cmp = document.createElement('button');
+  cmp.className = 'tab compare-tab';
+  cmp.innerHTML = '⇄ ' + t('compare');
+  cmp.onclick = showCompare;
+  bar.appendChild(cmp);
+}
+
+// ============================================================
+// FIDERH UI
+// ============================================================
+function syncFiderhExtras() {
+  const holder = $('fiderh-extras');
+  const hidden = $('fiderh_extras_json');
+  if (!holder || !hidden) return;
+  const extras = [...holder.querySelectorAll('.extra-row')].map(row => ({
+    fecha: row.querySelector('[data-extra="fecha"]')?.value || '',
+    monto: +(row.querySelector('[data-extra="monto"]')?.value || 0),
+    concepto: row.querySelector('[data-extra="concepto"]')?.value || ''
+  })).filter(x => x.fecha || x.monto || x.concepto);
+  hidden.value = JSON.stringify(extras);
+}
+
+function renderFiderhExtras(extras) {
+  const holder = $('fiderh-extras');
+  const hidden = $('fiderh_extras_json');
+  if (!holder || !hidden) return;
+  holder.innerHTML = '';
+  extras.forEach(extra => addFiderhExtraRow(extra, false));
+  hidden.value = JSON.stringify(extras || []);
+}
+
+function addFiderhExtraRow(extra = {}, shouldUpdate = true) {
+  const holder = $('fiderh-extras');
+  if (!holder) return;
+  const row = document.createElement('div');
+  row.className = 'extra-row';
+  row.innerHTML = `
+    <input type="date" class="field-input date" data-extra="fecha" value="${escapeHtml(extra.fecha || '')}" aria-label="Fecha de aportación">
+    <input type="number" class="field-input" data-extra="monto" value="${extra.monto || ''}" step="1000" min="0" placeholder="Monto" aria-label="Monto de aportación">
+    <input type="text" class="field-input text" data-extra="concepto" value="${escapeHtml(extra.concepto || '')}" placeholder="Concepto: bono, aguinaldo, PTU" aria-label="Concepto de aportación">
+    <button class="icon-btn extra-remove" type="button" title="Eliminar aportación">×</button>
+  `;
+  row.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', update);
+    input.addEventListener('change', update);
+  });
+  row.querySelector('.extra-remove').onclick = () => {
+    row.remove();
+    update();
+  };
+  holder.appendChild(row);
+  if (shouldUpdate) update();
+}
+
+function renderFiderh(r) {
+  const panel = $('fiderh-panel');
+  if (!panel) return;
+  const enabled = r.fiderh.aplica;
+  panel.classList.toggle('is-enabled', enabled);
+  setVal('o_fiderh_tasa', fmtPct(r.fiderh.annualRate));
+  setVal('o_fiderh_gracia_dif', fmt(enabled ? r.fiderh.graceDeferredInterest : 0));
+  setVal('o_fiderh_gracia_ini', fmt(enabled ? r.fiderh.graceInitialCharge : 0));
+  setVal('o_fiderh_gracia_pago', fmt(enabled ? r.fiderh.gracePerPayment : 0));
+  setVal('o_fiderh_pago_trim', fmt(enabled ? r.fiderh.paymentReference : 0));
+  setVal('o_fiderh_mensual', fmt(enabled ? r.fiderh.monthlyImpact : 0));
+  setVal('o_fiderh_quincena', fmt(enabled ? r.fiderh.quincenalAfter : r.quincenal));
+  setVal('o_fiderh_periodo', fmt(enabled ? r.fiderh.periodTotal : 0));
+
+  const tbody = $('fiderh-table-body');
+  if (tbody) {
+    if (!enabled || r.fiderh.schedule.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="11">Activa FIDERH para generar la tabla.</td></tr>';
+    } else {
+      tbody.innerHTML = r.fiderh.schedule.map(row => `
+        <tr>
+          <td>${row.n}</td>
+          <td>${formatDate(row.date)}</td>
+          <td>${fmt(row.startingBalance)}</td>
+          <td class="isr">${fmt(-row.interest)}</td>
+          <td>${fmt(row.basePayment)}</td>
+          <td>${fmt(row.graceCharge)}</td>
+          <td>${fmt(row.graceInitial)}</td>
+          <td>${fmt(row.extra)}</td>
+          <td>${fmt(row.capital)}</td>
+          <td class="net">${fmt(row.total)}</td>
+          <td>${fmt(row.endingBalance)}</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+}
+
+function renderIpade(r) {
+  const panel = $('ipade-panel');
+  if (!panel) return;
+  const enabled = r.ipade.aplica;
+  panel.classList.toggle('is-enabled', enabled);
+  setVal('o_ipade_tasa', fmtPct(r.ipade.annualRate));
+  setVal('o_ipade_pago_mensual', fmt(enabled ? r.ipade.paymentReference : 0));
+  setVal('o_ipade_quincenal', fmt(enabled ? r.ipade.biweeklyImpact : 0));
+  setVal('o_ipade_neto_mensual', fmt(enabled ? r.ipade.netoAfterMonthly : r.neto));
+  setVal('o_ipade_periodo', fmt(enabled ? r.ipade.periodTotal : 0));
+
+  const tbody = $('ipade-table-body');
+  if (tbody) {
+    if (!enabled || r.ipade.schedule.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7">Activa IPADE para generar la tabla.</td></tr>';
+    } else {
+      tbody.innerHTML = r.ipade.schedule.map(row => `
+        <tr>
+          <td>${row.n}</td>
+          <td>${formatDate(row.date)}</td>
+          <td>${fmt(row.startingBalance)}</td>
+          <td class="isr">${fmt(-row.interest)}</td>
+          <td>${fmt(row.capital)}</td>
+          <td class="net">${fmt(row.total)}</td>
+          <td>${fmt(row.endingBalance)}</td>
+        </tr>
+      `).join('');
+    }
+  }
+}
+
+function renderCreditSummary(r) {
+  const anyCredit = r.fiderh.aplica || r.ipade.aplica;
+  const summaryAdjustment = $('summary-adjustment');
+  if (summaryAdjustment) summaryAdjustment.style.display = anyCredit ? 'flex' : 'none';
+  setVal('o_comp_antes_creditos', fmt(r.compTotal));
+  setVal('o_comp_fiderh_desc', fmt(-r.fiderh.periodTotal));
+  setVal('o_comp_ipade_desc', fmt(-r.ipade.periodTotal));
+  setVal('o_comp_label', anyCredit ? 'Compensación total neta después de créditos' : t('comp_total'));
+}
+
+// ============================================================
+// FINIQUITO UI
+// ============================================================
+function syncSalaryHistory() {
+  const holder = $('fin-salary-rows');
+  const hidden = $('fin_salary_json');
+  if (!holder || !hidden) return;
+  const salaries = [...holder.querySelectorAll('.salary-row')].map(row => ({
+    fecha: row.querySelector('[data-salary="fecha"]')?.value || '',
+    sueldo: +(row.querySelector('[data-salary="sueldo"]')?.value || 0),
+    concepto: row.querySelector('[data-salary="concepto"]')?.value || ''
+  })).filter(x => x.fecha || x.sueldo || x.concepto);
+  hidden.value = JSON.stringify(salaries);
+}
+
+function renderSalaryHistory(salaries) {
+  const holder = $('fin-salary-rows');
+  const hidden = $('fin_salary_json');
+  if (!holder || !hidden) return;
+  holder.innerHTML = '';
+  salaries.forEach(row => addSalaryRow(row, false));
+  hidden.value = JSON.stringify(salaries || []);
+}
+
+function addSalaryRow(rowData = {}, shouldUpdate = true) {
+  const holder = $('fin-salary-rows');
+  if (!holder) return;
+  const row = document.createElement('div');
+  row.className = 'salary-row';
+  row.innerHTML = `
+    <input type="date" class="field-input date" data-salary="fecha" value="${escapeHtml(rowData.fecha || '')}" aria-label="Fecha del sueldo">
+    <input type="number" class="field-input" data-salary="sueldo" value="${rowData.sueldo || ''}" step="1000" min="0" placeholder="Sueldo mensual" aria-label="Sueldo mensual">
+    <input type="text" class="field-input text" data-salary="concepto" value="${escapeHtml(rowData.concepto || '')}" placeholder="Concepto: ingreso, inflación, promoción" aria-label="Concepto del ajuste">
+    <button class="icon-btn salary-remove" type="button" title="Eliminar sueldo">×</button>
+  `;
+  row.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', update);
+    input.addEventListener('change', update);
+  });
+  row.querySelector('.salary-remove').onclick = () => {
+    row.remove();
+    update();
+  };
+  holder.appendChild(row);
+  if (shouldUpdate) update();
+}
+
+function renderFiniquito(r) {
+  const f = r.finiquito;
+  const panel = $('finiquito-panel');
+  if (!panel) return;
+  panel.classList.toggle('is-advanced', $('fin_historial_modo')?.value === 'AVANZADO');
+
+  setVal('o_fin_antiguedad', `${f.yearsCompleted} años · año laboral ${f.serviceYear}`);
+  setVal('o_fin_vac_generadas', `${f.vacationGenerated.toFixed(2)} días`);
+  setVal('o_fin_bruto', fmt(f.gross));
+  setVal('o_fin_neto', fmt(f.net));
+
+  setVal('o_fin_sueldo_base', `${f.pendingSalary.days} días`);
+  setVal('o_fin_sueldo_b', fmt(f.pendingSalary.amount));
+  setVal('o_fin_sueldo_i', fmt(f.taxes.salary));
+  setVal('o_fin_sueldo_n', fmt(f.pendingSalary.amount + f.taxes.salary));
+
+  setVal('o_fin_agui_base', `${f.daysWorkedYear} días del año`);
+  setVal('o_fin_agui_b', fmt(f.aguinaldo));
+  setVal('o_fin_agui_i', fmt(f.taxes.aguinaldo));
+  setVal('o_fin_agui_n', fmt(f.aguinaldo + f.taxes.aguinaldo));
+
+  setVal('o_fin_vac_base', `${f.vacationPending.toFixed(2)} días`);
+  setVal('o_fin_vac_b', fmt(f.vacationPay));
+  setVal('o_fin_vac_i', fmt(f.taxes.vacation));
+  setVal('o_fin_vac_n', fmt(f.vacationPay + f.taxes.vacation));
+
+  setVal('o_fin_prima_base', `${(+($('fin_pct_prima')?.value || 25)).toFixed(2)}%`);
+  setVal('o_fin_prima_b', fmt(f.vacationPremium));
+  setVal('o_fin_prima_i', fmt(f.taxes.premium));
+  setVal('o_fin_prima_n', fmt(f.vacationPremium + f.taxes.premium));
+
+  setVal('o_fin_ptu_b', fmt(f.ptuPending));
+  setVal('o_fin_ptu_i', fmt(f.taxes.ptu));
+  setVal('o_fin_ptu_n', fmt(f.ptuPending + f.taxes.ptu));
+
+  setVal('o_fin_bonos_b', fmt(f.bonusPending));
+  setVal('o_fin_bonos_i', fmt(f.taxes.bonus));
+  setVal('o_fin_bonos_n', fmt(f.bonusPending + f.taxes.bonus));
+
+  setVal('o_fin_comisiones_b', fmt(f.commissionsPending));
+  setVal('o_fin_comisiones_i', fmt(f.taxes.commissions));
+  setVal('o_fin_comisiones_n', fmt(f.commissionsPending + f.taxes.commissions));
+
+  setVal('o_fin_otros_b', fmt(f.otherPayments));
+  setVal('o_fin_otros_i', fmt(f.taxes.other));
+  setVal('o_fin_otros_n', fmt(f.otherPayments + f.taxes.other));
+}
+
+// ============================================================
+// UPDATE (recalcula y pinta)
+// ============================================================
+function update() {
+  const data = readForm();
+  const r = calculate(data);
+
+  // Periodo
+  setVal('o_dias', r.dias);
+  setVal('o_meses', r.meses.toFixed(2));
+  setVal('o_factor', fmtPct(r.factor));
+
+  // Retenciones
+  setVal('o_bruto', fmt(r.bruto));
+  setVal('o_liminf', fmt(r.isrRow.liminf));
+  setVal('o_exc', fmt(r.isrRow.exc));
+  setVal('o_pct', fmtPct(r.isrRow.pct));
+  setVal('o_marg', fmt(r.isrRow.marg));
+  setVal('o_cuota', fmt(r.isrRow.cuota));
+  setVal('o_isr', fmt(r.isr));
+  setVal('o_imss', fmt(r.imss));
+  setVal('o_subsidio', fmt(r.subsidio));
+
+  // Netos clave
+  setVal('o_neto', fmt(r.neto));
+  setVal('o_quincenal', fmt(r.quincenal));
+  setVal('o_neto_sin_fa', fmt(r.netoSinFA));
+
+  // Fondo de ahorro
+  setVal('o_fa_emp', fmt(-r.faAportEmp));
+  setVal('o_fa_pat', fmt(r.faAportPat));
+  setVal('o_fa_total', fmt(r.faTotal));
+
+  // Prestaciones
+  ['agui','prima','ptu'].forEach(k => {
+    setVal(`o_${k}_b`, fmt(r[k].b));
+    setVal(`o_${k}_e`, fmt(r[k].e));
+    setVal(`o_${k}_g`, fmt(r[k].g));
+    setVal(`o_${k}_i`, fmt(r[k].i));
+    setVal(`o_${k}_n`, fmt(r[k].n));
+  });
+
+  // Bonos
+  setVal('o_bnf_b', fmt(r.bnFirma.b)); setVal('o_bnf_i', fmt(r.bnFirma.i)); setVal('o_bnf_n', fmt(r.bnFirma.n));
+  setVal('o_bna_b', fmt(r.bnAnual.b)); setVal('o_bna_i', fmt(r.bnAnual.i)); setVal('o_bna_n', fmt(r.bnAnual.n));
+  setVal('o_bns_b', fmt(r.bnStock.b)); setVal('o_bns_i', fmt(r.bnStock.i)); setVal('o_bns_n', fmt(r.bnStock.n));
+  setVal('o_bno_b', fmt(r.bnOtros.b)); setVal('o_bno_i', fmt(r.bnOtros.i)); setVal('o_bno_n', fmt(r.bnOtros.n));
+
+  // Crédito FIDERH
+  renderFiderh(r);
+  renderIpade(r);
+  renderCreditSummary(r);
+  renderFiniquito(r);
+
+  // Resumen
+  setVal('o_comp_total', fmt(r.compTotalAfterCredits));
+  setVal('o_mensual_eq', fmt(r.mensualEqAfterCredits));
+  setVal('o_anualizada', fmt(r.anualizadaAfterCredits));
+  setVal('o_bruto_periodo', fmt(r.brutoPeriodo));
+  setVal('o_ratio', fmtPct(r.ratio));
+  setVal('o_mult', r.mult.toFixed(2) + 'x');
+
+  saveState();
+}
+
+// ============================================================
+// COMPARE VIEW
+// ============================================================
+function showCompare() {
+  // Guardar la activa
+  const current = state.proposals.find(p => p.id === state.active);
+  if (current) current.data = readForm();
+  saveState();
+
+  $('view-prop').classList.remove('active');
+  $('view-compare').classList.add('active');
+  renderCompare();
+}
+
+function renderCompare() {
+  const container = $('compare-container');
+  const results = state.proposals.map(p => ({
+    name: p.name,
+    data: p.data || readForm(),
+    calc: calculate(p.data || readForm())
+  }));
+
+  const rows = [
+    { type: 'section', label: t('title-prop').toUpperCase() },
+    { label: t('empresa'), get: r => r.data.empresa || '—', text: true },
+    { label: t('ubicacion'), get: r => r.data.ubicacion || '—', text: true },
+    { label: t('modalidad'), get: r => r.data.modalidad || '—', text: true },
+    { label: t('dias'), get: r => r.calc.dias, text: true },
+    { label: t('bruto'), get: r => r.calc.bruto, isMoney: true, bigger: true },
+
+    { type: 'section', label: t('title-ret').toUpperCase() },
+    { label: t('isr'), get: r => r.calc.isr, isMoney: true, less_negative: true },
+    { label: t('imss'), get: r => r.calc.imss, isMoney: true, less_negative: true },
+    { label: t('result-net-label'), get: r => r.calc.neto, isMoney: true, bigger: true },
+    { label: t('quincenal'), get: r => r.calc.quincenal, isMoney: true, bigger: true },
+
+    { type: 'section', label: t('title-fa').toUpperCase() },
+    { label: t('aport_emp'), get: r => r.calc.faAportEmp, isMoney: true, smaller: true },
+    { label: t('aport_pat'), get: r => r.calc.faAportPat, isMoney: true, bigger: true },
+    { label: t('fa_total'), get: r => r.calc.faTotal, isMoney: true, bigger: true },
+
+    { type: 'section', label: t('title-prest').split('(')[0].toUpperCase() },
+    { label: t('aguinaldo') + ' (neto)', get: r => r.calc.agui.n, isMoney: true, bigger: true },
+    { label: t('prima') + ' (neto)', get: r => r.calc.prima.n, isMoney: true, bigger: true },
+    { label: t('ptu') + ' (neto)', get: r => r.calc.ptu.n, isMoney: true, bigger: true },
+
+    { type: 'section', label: t('title-benef').toUpperCase() },
+    { label: t('b_vales'), get: r => +r.data.b_vales || 0, isMoney: true, bigger: true },
+    { label: t('b_sgmm'), get: r => +r.data.b_sgmm || 0, isMoney: true, bigger: true },
+    { label: t('b_vida'), get: r => +r.data.b_vida || 0, isMoney: true, bigger: true },
+    { label: t('b_auto'), get: r => +r.data.b_auto || 0, isMoney: true, bigger: true },
+    { label: t('b_transp'), get: r => +r.data.b_transp || 0, isMoney: true, bigger: true },
+    { label: t('b_cel'), get: r => +r.data.b_cel || 0, isMoney: true, bigger: true },
+    { label: t('b_pens'), get: r => +r.data.b_pens || 0, isMoney: true, bigger: true },
+    { label: t('b_otros'), get: r => +r.data.b_otros || 0, isMoney: true, bigger: true },
+    { label: t('b_dias_extra'), get: r => +r.data.b_dias_extra || 0, bigger: true },
+
+    { type: 'section', label: t('title-bonos').toUpperCase() },
+    { label: t('bon_firma') + ' (neto)', get: r => r.calc.bnFirma.n, isMoney: true, bigger: true },
+    { label: t('bon_anual') + ' (neto)', get: r => r.calc.bnAnual.n, isMoney: true, bigger: true },
+    { label: t('bon_stock') + ' (neto)', get: r => r.calc.bnStock.n, isMoney: true, bigger: true },
+    { label: t('bon_otros') + ' (neto)', get: r => r.calc.bnOtros.n, isMoney: true, bigger: true },
+
+    { type: 'section', label: 'CRÉDITO FIDERH' },
+    { label: 'Tasa FIDERH', get: r => r.calc.fiderh.annualRate, isPct: true, smaller: true },
+    { label: 'Pago trimestral estimado', get: r => r.calc.fiderh.paymentReference, isMoney: true, less_negative: false, smaller: true },
+    { label: 'Total FIDERH del periodo', get: r => -r.calc.fiderh.periodTotal, isMoney: true, less_negative: true },
+    { label: 'Quincena después de FIDERH', get: r => r.calc.fiderh.quincenalAfter, isMoney: true, bigger: true },
+
+    { type: 'section', label: 'CRÉDITO IPADE' },
+    { label: 'Tasa IPADE', get: r => r.calc.ipade.annualRate, isPct: true, smaller: true },
+    { label: 'Pago mensual estimado', get: r => r.calc.ipade.paymentReference, isMoney: true, smaller: true },
+    { label: 'Total IPADE del periodo', get: r => -r.calc.ipade.periodTotal, isMoney: true, less_negative: true },
+    { label: 'Quincena después de IPADE', get: r => r.calc.ipade.quincenalAfter, isMoney: true, bigger: true },
+
+    { type: 'total', label: 'Compensación neta después de créditos', get: r => r.calc.compTotalAfterCredits, isMoney: true, bigger: true },
+    { type: 'total', label: t('mensual_eq'), get: r => r.calc.mensualEqAfterCredits, isMoney: true, bigger: true },
+    { type: 'total', label: t('anualizada'), get: r => r.calc.anualizadaAfterCredits, isMoney: true, bigger: true },
+    { type: 'total', label: t('bruto_periodo'), get: r => r.calc.brutoPeriodo, isMoney: true, bigger: true },
+    { type: 'total', label: t('ratio_neto'), get: r => r.calc.ratio, isPct: true, bigger: true },
+    { type: 'total', label: t('mult_prest'), get: r => r.calc.mult, isMult: true, bigger: true },
+  ];
+
+  let html = '<table class="compare-table"><thead><tr><th></th>';
+  results.forEach(r => { html += `<th>${escapeHtml(r.name)}</th>`; });
+  html += '</tr></thead><tbody>';
+
+  rows.forEach(row => {
+    if (row.type === 'section') {
+      html += `<tr class="section-row"><td colspan="${results.length + 1}">${row.label}</td></tr>`;
+      return;
+    }
+    const isTotal = row.type === 'total';
+    html += `<tr${isTotal ? ' class="total-row"' : ''}><td>${row.label}</td>`;
+
+    // Encontrar mejor valor (si aplica)
+    const numericValues = results.map(r => row.get(r)).filter(v => typeof v === 'number');
+    let bestVal = null;
+    if (numericValues.length > 1 && !row.text) {
+      if (row.less_negative) {
+        // Para descuentos (ISR, IMSS, aportación trabajador): el "mejor" es el más cercano a cero
+        // (descuento más chico). Filtramos zeros para no contaminar.
+        const nonZero = numericValues.filter(v => v !== 0);
+        if (nonZero.length > 0) bestVal = Math.max(...nonZero);
+      } else if (row.smaller) {
+        const nonZero = numericValues.filter(v => v !== 0);
+        if (nonZero.length > 0) bestVal = Math.min(...nonZero);
+      } else if (row.bigger) {
+        bestVal = Math.max(...numericValues);
+      }
+    }
+
+    results.forEach(r => {
+      const v = row.get(r);
+      let display = v;
+      if (row.isMoney) display = fmt(v);
+      else if (row.isPct) display = fmtPct(v);
+      else if (row.isMult) display = v.toFixed(2) + 'x';
+      else if (row.text) display = escapeHtml(String(v));
+      const isBest = typeof v === 'number' && bestVal !== null && Math.abs(v - bestVal) < 0.01 && v !== 0;
+      html += `<td class="${isBest ? 'best' : ''}">${display}</td>`;
+    });
+
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+let modalCallback = null;
+function openModal(title, text, initial, callback) {
+  $('modal-title').textContent = title;
+  $('modal-text').textContent = text;
+  $('modal-input').value = initial || '';
+  $('modal').classList.add('show');
+  modalCallback = callback;
+  setTimeout(() => $('modal-input').focus(), 50);
+}
+
+$('modal-ok').onclick = () => {
+  const val = $('modal-input').value.trim();
+  $('modal').classList.remove('show');
+  if (modalCallback) modalCallback(val);
+};
+$('modal-cancel').onclick = () => $('modal').classList.remove('show');
+$('modal-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('modal-ok').click();
+  if (e.key === 'Escape') $('modal-cancel').click();
+});
+
+// ============================================================
+// THEME
+// ============================================================
+function toggleTheme() {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme === 'dark' ? 'dark' : 'light');
+  localStorage.setItem('mx_calc_theme', currentTheme);
+}
+
+$('btn-theme').onclick = toggleTheme;
+
+// ============================================================
+// TEXT LABELS
+// ============================================================
+function t(key) {
+  return TRANSLATIONS.es[key] || key;
+}
+
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (TRANSLATIONS.es[key]) {
+      el.textContent = TRANSLATIONS.es[key];
+    }
+  });
+  document.title = t('app-title') + ' · México';
+  document.documentElement.lang = 'es';
+  renderTabs();
+  if ($('view-compare').classList.contains('active')) renderCompare();
+}
+
+// ============================================================
+// SHARE (URL con datos)
+// ============================================================
+$('btn-share').onclick = async () => {
+  // Guardar todas las propuestas en URL
+  const current = state.proposals.find(p => p.id === state.active);
+  if (current) current.data = readForm();
+  const payload = JSON.stringify(state);
+  const encoded = btoa(unescape(encodeURIComponent(payload)));
+  const url = `${window.location.origin}${window.location.pathname}#d=${encoded}`;
+
+  try {
+    await navigator.clipboard.writeText(url);
+    toast(t('copied_link'));
+  } catch (e) {
+    prompt('Copia este link:', url);
+  }
+};
+
+// ============================================================
+// PDF / PRINT
+// ============================================================
+$('btn-pdf').onclick = () => {
+  const current = state.proposals.find(p => p.id === state.active);
+  if (current) current.data = readForm();
+  saveState();
+
+  const originalTitle = document.title;
+  const activeName = (state.proposals.find(p => p.id === state.active)?.name || 'propuesta')
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .trim() || 'propuesta';
+  const isCompare = $('view-compare').classList.contains('active');
+  document.title = isCompare
+    ? 'comparacion-propuestas-sueldo-neto'
+    : `propuesta-${activeName.toLowerCase().replace(/\s+/g, '-')}-sueldo-neto`;
+
+  document.body.classList.toggle('print-compare', isCompare);
+  toast('En el diálogo de impresión elige "Guardar como PDF".');
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => {
+      document.title = originalTitle;
+      document.body.classList.remove('print-compare');
+    }, 500);
+  }, 150);
+};
+
+function loadFromURL() {
+  const hash = window.location.hash;
+  if (hash.startsWith('#d=')) {
+    try {
+      const encoded = hash.substring(3);
+      const decoded = decodeURIComponent(escape(atob(encoded)));
+      const parsed = JSON.parse(decoded);
+      if (parsed.proposals) {
+        state = parsed;
+        // Limpiar URL
+        history.replaceState(null, '', window.location.pathname);
+        return true;
+      }
+    } catch (e) {
+      console.error('Error loading from URL', e);
+    }
+  }
+  return false;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  // Cargar tema guardado
+  const savedTheme = localStorage.getItem('mx_calc_theme');
+  if (savedTheme === 'dark') {
+    currentTheme = 'dark';
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+
+  // Cargar desde URL si hay
+  const fromURL = loadFromURL();
+  if (!fromURL) loadState();
+
+  // Cargar datos en form
+  const active = state.proposals.find(p => p.id === state.active);
+  if (active && active.data) {
+    writeForm(active.data);
+  }
+
+  applyLang();
+  renderTabs();
+
+  // Listeners en todos los inputs
+  INPUT_IDS.forEach(id => {
+    const el = $(id);
+    if (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    }
+  });
+
+  $('fiderh-toggle').onclick = () => {
+    const panel = $('fiderh-panel');
+    panel.classList.toggle('open');
+    $('fiderh-toggle').setAttribute('aria-expanded', panel.classList.contains('open') ? 'true' : 'false');
+  };
+  $('btn-add-fiderh-extra').onclick = () => addFiderhExtraRow({
+    fecha: $('fiderh_primer_pago').value || '',
+    monto: '',
+    concepto: ''
+  });
+  $('fiderh_aplica').addEventListener('change', () => {
+    if ($('fiderh_aplica').value === 'SI') {
+      $('fiderh-panel').classList.add('open');
+      $('fiderh-toggle').setAttribute('aria-expanded', 'true');
+    }
+  });
+  $('ipade-toggle').onclick = () => {
+    const panel = $('ipade-panel');
+    panel.classList.toggle('open');
+    $('ipade-toggle').setAttribute('aria-expanded', panel.classList.contains('open') ? 'true' : 'false');
+  };
+  $('ipade_aplica').addEventListener('change', () => {
+    if ($('ipade_aplica').value === 'SI') {
+      $('ipade-panel').classList.add('open');
+      $('ipade-toggle').setAttribute('aria-expanded', 'true');
+    }
+  });
+  $('finiquito-toggle').onclick = () => {
+    const panel = $('finiquito-panel');
+    panel.classList.toggle('open');
+    $('finiquito-toggle').setAttribute('aria-expanded', panel.classList.contains('open') ? 'true' : 'false');
+  };
+  $('btn-add-salary-row').onclick = () => addSalaryRow({
+    fecha: $('fin_ingreso').value || $('i_fec_ini').value || '',
+    sueldo: $('fin_sueldo_actual').value || $('i_bruto').value || '',
+    concepto: ''
+  });
+  $('fin_historial_modo').addEventListener('change', () => {
+    if ($('fin_historial_modo').value === 'AVANZADO') {
+      $('finiquito-panel').classList.add('open');
+      $('finiquito-toggle').setAttribute('aria-expanded', 'true');
+      if (getSalaryHistory(readForm()).length === 0) {
+        addSalaryRow({ fecha: $('fin_ingreso').value || $('i_fec_ini').value || '', sueldo: $('fin_sueldo_actual').value || $('i_bruto').value || '', concepto: 'Ingreso' });
+      }
+    }
+  });
+
+  update();
+}
+
+init();
+</script>
+
+</body>
+</html>
+
